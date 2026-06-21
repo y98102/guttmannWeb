@@ -1,0 +1,293 @@
+html, body {
+  margin: 0; padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+  background: #003366;
+  color: white;
+  overflow: hidden; /* 禁止滚动 */
+}
+
+  /* 顶部边框 */
+  #tld, #trd{
+    display: none;
+    top: 10vw;
+    left: 5vw;
+    width: 90vw;
+    height: 90vw;
+    padding: 0.5vw;
+    box-sizing: border-box;  
+    z-index:999; 
+    overflow-y: auto;
+    color: black;
+    -webkit-overflow-scrolling: touch;
+  }
+
+
+  .border-box {
+    position: absolute;
+    background-color: rgba(255, 255, 255, 1);
+    
+    border: 2px solid white;
+    border-radius: 15px;
+    z-index: 999;
+    pointer-events: none;
+  }
+
+  #grid_result {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background-color: rgba(255, 255, 255, 0.5);
+    z-index:999; 
+  }
+
+  #grid_result td {
+    border: 1px solid #ccc;
+    width: 5%;
+    height: 5%;
+    padding: 0;
+    z-index:999; 
+  }
+
+#wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between; /* 顶部到底部分散 */
+  padding: 1vw 0;
+  box-sizing: border-box;
+  z-index: 1; /* 明确声明 */
+}
+
+#bld{  /*显示剩余牌数*/
+  position:absolute;
+  top:18vh;
+  left:5vw;
+  width: 90vw;
+  display: flex;                 /* 开启 Flex 布局 */
+  align-items: center;          /* 垂直居中 */
+  justify-content: center;  
+  /*border: 2px solid #ef2d2d;*/    /* 水平居中 */
+  z-index:888;
+}
+
+
+/* 卡片显示区域 */
+.card-display {
+  display: flex;
+  justify-content: space-around;
+  width: 90vw;
+  height: 19vh;  /* 固定高度 */
+  /*border: 2px solid #ef2d2d;*/
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 闲家/庄家分组 */
+.card-group {
+  width: 45%;
+  text-align: center;
+  overflow: hidden;
+  
+}
+
+.card-group h3 {
+  margin: 0.5vh 0; /* 上下边距减小 */
+  font-size: 2vh;   /* 可选：调小字体以节省空间 */
+  text-align: center;
+}
+
+/* 扑克牌行 */
+.card-row {
+  display: flex;
+  justify-content: center;
+  gap: 1vw;
+  height: 14vh;  /* 固定高度 */
+  overflow: hidden;
+  /*border: 2px solid #ef2d2d;*/
+}
+
+/* 单张扑克 */
+.card {
+  width: 18vw;
+  height: 14vh;
+}
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+
+/* 结果提示 */
+.result {
+  position:absolute;
+  left:5vw;
+  top:20vh;
+  width: 44vw;
+  height: 12vh; /* 固定高度 */
+  margin: 1vh 0;
+  background: #002244;
+  padding: 0 1vw;
+  border-radius: 10px; 
+  font-size: 2vh;
+  display: flex;                 /* 开启 Flex 布局 */
+  align-items: center;          /* 垂直居中 */
+  justify-content: center;      /* 水平居中 */
+  /*border: 2px solid #ef2d2d;*/
+  box-sizing: border-box;
+  white-space: nowrap;
+
+  overflow-y: scroll;         /* 纵向滚动 */
+  overflow-x: hidden;         /* 禁止横向滚动 */
+  word-wrap: break-word;      /* 自动换行 */
+  white-space: normal;        /* 正常换行 */
+
+  scrollbar-width: none;      /* Firefox 隐藏滚动条 */
+}
+
+#total-bet-display{
+  left:50vw;
+}
+
+
+
+
+/* 当前投注 */
+#brd {
+  position: absolute;
+  top: 34vh;
+  width: 90vw;
+  height: 15vh;
+  background: #002244;
+  padding:1vh;
+  font-size: 2vh;
+  text-align: left;           /* 文字向左排列 */
+  line-height: 2vh;
+  /*border: 2px solid #ef2d2d;*/
+  margin: 0.5vh 0;
+  box-sizing: border-box;
+
+  overflow-y: scroll;         /* 纵向滚动 */
+  overflow-x: hidden;         /* 禁止横向滚动 */
+  word-wrap: break-word;      /* 自动换行 */
+  white-space: normal;        /* 正常换行 */
+
+  scrollbar-width: none;      /* Firefox 隐藏滚动条 */
+}
+
+/* Chrome、Edge、Safari 隐藏滚动条 */
+#brd::-webkit-scrollbar,
+.result::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+/* 投注区域 */
+.table {
+  position:absolute;
+  top:50vh;
+  width: 90vw;
+  height: 20vh; /* 固定高度 */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1vw;
+  background: radial-gradient(circle, #1c75bc, #003366);
+  border-radius: 20px;
+  padding: 1vh 1vw;
+  /*border: 2px solid #ef2d2d;*/
+  box-sizing: border-box;
+}
+
+.bet-area {
+  height: 8vh;
+  display: flex;                 /* 开启 Flex 布局 */
+  align-items: center;          /* 垂直居中 */
+  justify-content: center;      /* 水平居中 */
+  font-size: 2vh;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 2px solid #fff;
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  flex-direction: column; /* 垂直方向排布 */
+}
+.bet-area:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.jx{font-size:3vh; display:block; width:100%;}
+
+/* 筹码容器 */
+.chip-container {
+  position:absolute;
+  top:72vh;
+  width: 90vw;
+  height: 13vh; /* 固定高度 */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* 筹码行 */
+.chip-row {
+  display: flex;
+  gap: 1vw;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+/* 按钮行 */
+.button-row {
+  display: flex;
+  gap: 2vw;
+  justify-content: center;
+  margin-top: 0.5vh;
+}
+
+/* 筹码按钮 */
+.chip {
+  width: 16vw;
+  height: 16vw;
+  font-size: 3vh;
+  border-radius: 50%;
+  display: flex;                 /* 开启 Flex 布局 */
+  align-items: center;          /* 垂直居中 */
+  justify-content: center;      /* 水平居中 */
+  text-align: center;
+  border: 2px solid white;
+  font-weight: bold;
+  user-select: none;
+  cursor: pointer;
+  background-color: #666;
+  transition: transform 0.2s;
+}
+.chip:hover {
+  transform: scale(1.1);
+}
+.chip.selected {
+  box-shadow: 0 0 10px 3px yellow;
+}
+
+/* 按钮 */
+.btn {
+  background: #ffcc00;
+  color: black;
+  font-size: 3vh;
+  font-weight: bold;
+  padding: 0 1.5vw;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  height: 7vh;
+  line-height: 7vh;
+}
+

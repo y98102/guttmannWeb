@@ -1,0 +1,328 @@
+<?@session_start();
+
+include '../opendb.php';
+
+if($_GET['wd']<>""){$wd=$_GET['wd'];}else{$wd="23.06339";}
+if($_GET['jd']<>""){$jd=$_GET['jd'];}else{$jd="113.147238";}
+?>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+<style type="text/css">
+body, html{width: 100%;height: 100%;overflow: hidden;margin:0;}
+#allmap {height: 100%;overflow: hidden;}
+#result {border-left:1px dotted #999;height:100%;width:295px;position:absolute;top:0px;right:0px;font-size:12px;overflow-y:scroll;}
+dl,dt,dd,ul,li{
+    margin:0;
+    padding:0;
+    list-style:none;
+}
+p{font-size:12px;}
+dt{
+    font-size:14px;
+    font-family:"微软雅黑";
+    font-weight:bold;
+    border-bottom:1px dotted #000;
+    padding:5px 0 5px 5px;
+    margin:5px 0;
+}
+dd{
+    padding:5px 0 0 5px;
+}
+li{
+    line-height:28px;
+}
+
+    
+</style>
+    	<script type="text/javascript" src="http://api.map.baidu.com/api?v=2.0&ak=H3O4cDpUyEkAngQ3vYnUMNby"></script>
+    
+<!--加载鼠标绘制工具-->
+<script type="text/javascript" src="http://api.map.baidu.com/library/DrawingManager/1.4/src/DrawingManager_min.js"></script>
+<link rel="stylesheet" href="http://api.map.baidu.com/library/DrawingManager/1.4/src/DrawingManager_min.css" />
+<!--加载检索信息窗口-->
+<script type="text/javascript" src="http://api.map.baidu.com/library/SearchInfoWindow/1.4/src/SearchInfoWindow_min.js"></script>
+<link rel="stylesheet" href="http://api.map.baidu.com/library/SearchInfoWindow/1.4/src/SearchInfoWindow_min.css" />
+<!--加载第三方底色颜色库-->
+<script type="text/javascript" src="http://developer.baidu.com/map/custom/stylelist.js"></script>
+<title>全量栅格显示</title>
+</head>
+<body onload="drawingManager.enableCalculate()">
+    <div id="result">
+    <dl>
+              
+       
+    	
+  
+                
+                <dt>
+       查找地标： </dt>
+                <input id="gjz" name="gjz" type="text" style="width:100px; margin-right:10px;"  />
+                <input type="button" value="搜索" onclick="sousuo()" />
+        坐标：（不用填写，只需在地图点击）<br>
+         <a href='http://1.guttmann.sinaapp.com/mapInfo/drawAndCount/%E6%A0%85%E6%A0%BC%E6%96%B0%E5%A2%9E%E5%B7%A5%E5%85%B7.php'>再画一个</a>
+     请选择地图底色
+    <select id="stylelist" onchange="changeMapStyle(this.value)">
+    <option value="normal">默认地图样式</option> //系统默认
+    <option value="light">清新蓝风格</option> //不需要第三方库
+    <option value="dark">黑夜风格</option>    //不需要第三方库
+    <option value="redalert">红色警戒风格</option>
+    <option value="googlelite">精简风格</option>
+    <option value="grassgreen">自然绿风格</option>
+    <option value="midnight">午夜蓝风格</option>
+    <option value="pink">浪漫粉风格</option>
+    <option value="darkgreen">青春绿风格</option>
+    <option value="bluish">清新蓝绿风格</option>
+    <option value="grayscale">高端灰风格</option>
+    <option value="hardedge">强边界风格</option>
+</select>
+
+    </dl>
+</div>
+	<div id="allmap" style="overflow:hidden;zoom:1;position:relative;">	
+		<div id="map" style="height:100%;-webkit-transition: all 0.5s ease-in-out;transition: all 0.5s ease-in-out;"></div>
+	</div>
+	
+    
+    
+	<script type="text/javascript">
+
+    var jsons;
+        
+    // 百度地图API功能
+	var map = new BMap.Map("allmap");
+	map.centerAndZoom(new BMap.Point(<?=$jd.",".$wd?>), 12);
+    map.addControl(new BMap.MapTypeControl());
+	map.enableScrollWheelZoom();
+    var overlays = [];
+        
+   // changeMapStyle("midnight")    //转换地图风格    
+        
+//------------------------------------------------------------------------------画出南海地图--------------------------------------------------------------------------        
+		var bdary = new BMap.Boundary();
+		bdary.get("佛山市南海区", function(rs){       //获取行政区域
+		
+			var count = rs.boundaries.length; //行政区域的点有多少个
+			if (count === 0) {
+				alert('未能获取当前输入行政区域');
+				return ;
+			}
+          	var pointArray = [];
+			for (var i = 0; i < count; i++) {
+				var ply = new BMap.Polygon(rs.boundaries[i], {strokeWeight: 2, strokeColor: "#ff0000",fillOpacity: 0.0, fillColor: "none"}); //建立多边形覆盖物
+				map.addOverlay(ply);  //添加覆盖物
+				pointArray = pointArray.concat(ply.getPath());
+                
+         
+			}    
+		             
+		});  
+        
+
+        
+<?
+$aaaa=5;
+$rs=mysql_query("select * from `map南海栅格` where xiaoqu like '%全域旅游%'",$link);
+//-------------------------------------------------------------提取数据库数据,并处理------------------------------------------------------
+    while ($rows = mysql_fetch_array($rs)) {
+       
+       $arr = explode("|",$rows[5]);    //分解坐标                    
+          $aaaa=$aaaa+1;    
+
+//-------------------------------------------------------------根据ID号与4的余数切换种颜色------------------------------------------------------       
+    switch ($aaaa%7)
+{
+case "1":
+  $color = "green";
+  break;  
+case "2":
+  $color = "white";
+  break;
+case "3":
+  $color = "yellow";
+  break;
+case "4":
+  $color = "rose";
+case "5":
+  $color = "red";
+          
+case "6":
+  $color = "pupple";
+  break;
+      default:
+       $color = "blue";
+       break;
+}
+    //  if($rows[7]<>""){$color = "blue";}
+           
+    ?>
+
+
+var <?=$rows[0]?>=new BMap.Polygon([                                                                                                          
+                                                                                                                                              
+    <? for($i=0;$i<count($arr)-1;$i++){?>                                                                                                     
+    new BMap.Point( <?=$arr[$i]?>),                                                                                                           
+    <?}?>], {strokeColor:'red', strokeWeight:3, strokeOpacity:0.5,fillOpacity: 0.5,fillColor:'white'});                                     
+                                                                                                                                              
+   map.addOverlay(<?=$rows[0]?>);                                                                                                                        
+      
+       
+var  <?=$rows[0]?>info='<?="编号".$rows[0]."<br>地点：".$rows[1].$rows[2].$rows[3]."<br>小区名称：".$rows[4]."<br>面积：".$rows[6]."平方公里";?>'
+        
+                    
+        
+<?=$rows[0]?>.addEventListener('click', function(e){                                                                                                  
+ var infoWindow = new BMap.InfoWindow(<?=$rows[0]?>info);                                                                                             
+  map.openInfoWindow(infoWindow,new BMap.Point(e.point.lng ,e.point.lat));                                                                    
+ });                                                                                                                                          
+              <?=$rows[0]?>.addEventListener('rightclick', function(e){                                                                                                  
+    var infoWindow1 = new BMap.InfoWindow("<a href='0insertNewLoupan.php'>新增楼盘</a><br><a href='1updateLoupan.php?lpid=<?=$rows[0]?>'>调整楼盘数据</a><br><a href='0deleteLoupan.php?lpid=<?=$rows[0]?>'>删除该楼盘数据</a>");                                                                                             
+  map.openInfoWindow(infoWindow1,new BMap.Point(e.point.lng ,e.point.lat));                                                                    
+ });                                                                                                                                   
+   
+            
+              
+                                                                                                                                  
+      
+	<?
+	}
+	//---------------------------------------------------------------------------------------------------------------------------------
+   
+//while ($rows = mysql_fetch_array($rs)) {echo $rows[0].$rows[1].$rows[2].$rows[3].$rows[5];}
+    
+    ?>
+        
+       var overlaycomplete = function(e){
+           
+	//--------------------------------------------------------------画点-------------------------------------------------------------------           
+        overlays.push(e.overlay);
+           
+            if (e.drawingMode == BMAP_DRAWING_MARKER) {
+                document.getElementById("poit").value="";
+                document.getElementById("poit").value+= e.overlay.getPosition().lng + ',' + e.overlay.getPosition().lat;
+            }
+           
+   	//--------------------------------------------------------------画面-------------------------------------------------------------------        
+            if (e.drawingMode == BMAP_DRAWING_POLYLINE || e.drawingMode == BMAP_DRAWING_POLYGON || e.drawingMode == BMAP_DRAWING_RECTANGLE) {
+                  document.getElementById("poit").value="";
+          for(var j = 0; j < e.overlay.getPath().length; j++){
+              document.getElementById("poit1").value+=e.overlay.getPath()[j].lng+","+e.overlay.getPath()[j].lat+"\n";
+                 document.getElementById("poit").value+=e.overlay.getPath()[j].lng+","+e.overlay.getPath()[j].lat+"|";}
+                
+                //------------------------------------------------------获得多边形面积代码------------------------------------------------------
+  					 document.getElementById("area").value=(e.calculate/1000000);
+            }
+            
+    };
+    
+        
+     
+        
+        
+    var styleOptions = {
+        strokeColor:"red",    //边线颜色。
+        fillColor:"red",      //填充颜色。当参数为空时，圆形将没有填充效果。
+        strokeWeight: 3,       //边线的宽度，以像素为单位。
+        strokeOpacity: 0.8,	   //边线透明度，取值范围0 - 1。
+        fillOpacity: 0.6,      //填充的透明度，取值范围0 - 1。
+        strokeStyle: 'solid' //边线的样式，solid或dashed。
+    }
+    
+   
+        
+  
+  /*----------------------------------------------------------提取数据点并布到地图上---------------------------------------------------------------------- */
+<?        
+$rs1=mysql_query("select id,ptid,bdjd,bdwd from `202106大市基站基站坐标`",$link);
+
+        
+   ?>     
+    var points=new Array();
+     var Bpoints = [];  // 添加基站海量点数据
+    <?
+    $ps=0;
+    while ($rowPs = mysql_fetch_array($rs1)) {?>
+    points[<?=$ps?>] ={ title: '<?=$rowPs[0]?>',lng:'<?=$rowPs[2]?>',lat:'<?=$rowPs[3]?>'};   
+    Bpoints.push(new BMap.Point(<?=$rowPs[2].",".$rowPs[3]?>));           
+
+<?   $ps=$ps+1;}
+        
+
+        
+    ?>
+           
+        
+   
+            var options = {
+            size: BMAP_POINT_SIZE_SMALL,
+            shape:BMap_Symbol_SHAPE_CIRCLE,
+            color: 'red',
+            opacity:0,
+           //'rgb(100, 0, 255)'
+         
+        }            
+        
+              
+          var pointCollection = new BMap.PointCollection(points, options);  // 初始化PointCollection
+        
+         map.addOverlay(pointCollection)       // 加载图层
+        
+
+        
+        
+        
+        
+//-----------------------------------------------------其他函数--------------------------------------------------------------------------------      
+        
+    function clearAll() {
+		for(var j = 0; j < overlays.length; j++){
+            map.removeOverlay(overlays[j]);
+        }
+        overlays.length = 0   
+    }
+        
+    
+        function submitForm(){
+            if(document.getElementById("xiaoqu").value==""){
+                   alert("请输入名称");
+                   document.getElementById("xiaoqu").focus()    
+                                                        }
+            else{document.getElementById('form1').submit();}
+        
+        }
+ 
+
+     function clearAllthing(){
+       // for(var i = 0; i < overlays.length; i++){
+         //   map.removeOverlay(overlays[i]);
+       // }
+        overlays.length = 0
+             document.getElementById("poit").value="";
+          document.getElementById("poit1").value="";
+        }
+        
+         function sousuo(){
+    var local = new BMap.LocalSearch(map, {
+		renderOptions:{map: map}
+	});
+	local.search(document.getElementById("gjz").value);
+    drawingManager.close()
+         }
+        
+//----------------------------------------------选择底色        
+        
+   function changeMapStyle(style){
+    var mapStyle ={
+        features: ["road","building","water","land"],//隐藏地图上的"poi",
+        //style : style,
+        stylers: { "visibility": "off" }///////
+                   
+    };
+    map.setMapStyle(mapStyle);
+}
+
+</script>
+   
+</body>
+</html>

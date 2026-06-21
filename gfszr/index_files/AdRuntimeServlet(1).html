@@ -1,0 +1,54 @@
+
+<!-- saved from url=(0165)https://ebanks.cgbchina.com.cn/adRuntime/AdRuntimeServlet?actionType=view&from=&adaId=adnewlogin001&adId=&viewParam=0_2_2_2_1_1_20px_30px_ffffff_020202_020202_FF0000 -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=GBK">
+
+<title>LianaMe广告运行系统</title>
+<style type="text/css">
+body{margin-top:0px;margin-left:0px;margin-bottom:0px;padding:0px;cursor:default;}
+</style>
+<script type="text/javascript">
+    var AD_LOCATION_ID='adnewlogin001';
+    var AD_ID = 'adnewlogin001|';
+    var PAGE_ID = 'ADPAGE';
+    var SESSION_ID = 'sessionId';
+    var ACTIVITY_ID = 'AD1001003620200917151027|';
+   	function goRedirect(adModel){
+		if(adModel.linkType=='0'||adModel.linkType=='2'){
+			var params = {};
+			if(adModel.productType=="productno"){
+ 				params.productno = adModel.productCode;
+ 			}else if(adModel.productType=="fundCode"){
+ 				params.fundCode = adModel.productCode;
+ 			}else{
+ 				params.productKey = adModel.productType;
+ 				params.productValue = adModel.productCode;
+ 			}
+ 			var systemFlag = getParam("from");
+ 			if(systemFlag!=null && systemFlag=="inm"){//来自内管系统调用
+ 				alert('该广告链接方式为内部链接，后台管理系统无法跳转至对应的网银功能页面!');
+				return false;
+ 			}else{
+ 				parent.openTrxWin(adModel.adItm,params);
+ 			}
+		}else if(adModel.linkType=='1'){
+			window.open(adModel.ADAddress);
+		}else{
+			return false;
+		}
+	}
+	function getParam(name) {
+        var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg);
+        if (r != null){
+         	return (r[2]); 
+        }
+        return "";
+    }
+</script>
+<script type="text/javascript" language="javascript" src="./page_footprint.js.下载"></script>
+<script src="chrome-extension://amkbmndfnliijdhojkpoglbnaaahippg/image/inject.js" id="imt-image-inject"></script></head>
+<body marginwidth="0" marginheight="0">
+	<img src="./adnewlogin001_99281104_1.jpg" border="0" alt="个人网银登录页底部">
+
+
+</body></html>

@@ -1,0 +1,100 @@
+/* styles.css */  
+body {  
+    font-family: Arial, sans-serif;  
+    margin: 0;  
+    padding: 0;  
+    background-color: #f8f9fa; /* 浅灰色背景，类似于图片中的背景 */  
+    color: #343a40; /* 深灰色文字 */  
+}  
+  
+header {  
+    background-color: rgba(190, 0, 24, 1); /* 广发红，不透明 */      
+    color: #ffffff; /* 白色文字 */  
+    padding: 10px 0;  
+    text-align: center;  
+}  
+  
+.logo {  
+    /* 假设Logo是一个图片，这里使用背景图片作为示例 */  
+    background-image: url('your-logo.png'); /* 替换为您的Logo图片路径 */  
+    background-size: contain;  
+    background-repeat: no-repeat;  
+    height: 50px; /* Logo的高度，根据实际需要调整 */  
+    width: auto;  
+    margin: 0 auto; /* 居中Logo */  
+    margin-bottom: 10px; /* Logo下方的空间 */  
+}  
+  
+nav ul {  
+    list-style: none;  
+    padding: 0;  
+    margin: 0;  
+    display: flex;  
+    justify-content: center;  
+    background-color: rgba(190, 0, 24, 1); /* 广发红，不透明 */ 
+    padding: 5px 0;  
+}  
+  
+nav ul li {  
+    margin: 0 15px;  
+}  
+  
+nav ul li a {  
+    color: #0056b3; /* 深蓝色文字，与背景形成对比 */  
+    text-decoration: none;  
+    font-size: 16px;  
+}  
+  
+main {  
+    padding: 20px;  
+    text-align: center;  
+}  
+  
+#video-player {  
+    width: 100%;  
+    max-width: 360px; /* 限制视频最大宽度以适应手机屏幕 */  
+    margin: 0 auto; /* 居中显示 */  
+    display: block;  
+    /*border: 0px solid #ccc; /* 可选：为视频播放器添加边框 */ 
+    border: none;
+
+}  
+
+
+.controls {
+            margin-top: 10px;
+        }
+  
+.video-description {  
+    margin-top: 10px;  
+    font-size: 14px;  
+    color: #6c757d; /* 深灰色描述文字 */  
+}  
+  
+footer {  
+    background-color: #343a40; /* 深灰色背景，与文字颜色形成对比 */  
+    color: #ffffff; /* 白色文字 */  
+    text-align: center;  
+    padding: 10px 0;  
+    position: fixed;  
+    bottom: 0;  
+    width: 100%;  
+    z-index: 1000; /* 确保footer在内容上方 */  
+}  
+  
+/* 响应式设计 */  
+@media (max-width: 600px) {  
+    nav ul {  
+        flex-direction: column;  
+        align-items: center;  
+        padding: 0;  
+    }  
+  
+    nav ul li {  
+        margin: 5px 0;  
+    }  
+  
+    .video-player {  
+        max-width: 100%; /* 在小屏幕上让视频宽度自适应 */  
+    }  
+}

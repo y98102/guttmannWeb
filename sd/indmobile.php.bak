@@ -1,0 +1,50 @@
+﻿<body>
+  <header>
+    <img src="logo.png" alt="logo">
+    <h1>SD图片生成</h1>
+  </header>
+
+  <main>
+    <form id="parameterForm">
+      <div class="card">
+        <label for="prompt">提示词:</label>
+        <textarea id="prompt" name="prompt" class='pmt'></textarea>
+
+        <label for="negative_prompt">负向提示词:</label>
+        <textarea id="negative_prompt"  name="negative_prompt" class='pmt'></textarea>
+
+        <label for="checkpoint">大模型:</label>  
+        <select id="sd_model_checkpoint" name="sd_model_checkpoint">
+            <option value="dynavisionXLAllInOneStylized_releaseV0610Bakedvae.safetensors">3D半漫画风</option>
+            <option value="bluePencilXL_v401.safetensors">铅笔漫画</option>           
+        </select>    
+
+        <label for="LoRA">LoRA模型:</label>  
+        <input type="text" id="LoRA" name="LoRA" value="1410.safetensors">  
+      </div>
+
+      <div class="card">
+        <label for="denoising_strength">降噪力度</label>
+        <input type="number" id="denoising_strength" name="denoising_strength" value="0" required>
+        
+        <label for="seed">种子:</label>
+        <input type="number" id="seed" name="seed" value="-1" required>
+      </div>
+                
+      <button type="button" onclick="toggleSecondDiv()">生成新图片</button>
+    </form>
+
+    <div id="imageContainer"></div>   
+  </main>
+
+  <script>
+    function toggleSecondDiv() {
+      var secondDiv = document.getElementById('secondDiv');
+      if (secondDiv.style.height === '10px') {
+        secondDiv.style.height = 'auto'; // 显示全部内容
+      } else {
+        secondDiv.style.height = '10px'; // 隐藏内容
+      }
+    }
+  </script>
+</body>

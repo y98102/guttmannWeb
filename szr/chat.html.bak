@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时问答</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        #response {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>实时问答</h1>
+    <label for="prompt">请输入问题:</label>
+    <input type="text" id="prompt" value="您好，请介绍一下你自己" size="50">
+    <button onclick="sendRequest()">提交</button>
+
+    <div id="response">
+        <strong>响应结果:</strong>
+        <p id="result">无</p>
+    </div>
+
+  <script>
+        async function sendRequest()() {
+            const url = "http://127.0.0.1:11434/api/generate";
+            const method = "POST";
+            //const headers = document.getElementById('headers').value;
+            const body = {
+"model": "qwen2.5:14b",
+"prompt": "地球为什么是圆的"
+};
+
+            let options = {
+                method,
+                headers: {},
+            };
+
+            if (headers.trim()) {
+                try {
+                    options.headers = JSON.parse(headers);
+                } catch (e) {
+                    document.getElementById('response').innerText = "请求头格式错误: " + e.message;
+                    return;
+                }
+            }
+
+            if ((method === "POST" || method === "PUT") && body.trim()) {
+                try {
+                    options.body = JSON.stringify(JSON.parse(body));
+                } catch (e) {
+                    document.getElementById('response').innerText = "请求体格式错误: " + e.message;
+                    return;
+                }
+            }
+
+            try {
+                const response = await fetch(url, options);
+                const responseText = await response.text();
+                document.getElementById('response').innerText = 
+                    `状态码: ${response.status}\n响应内容:\n${responseText}`;
+            } catch (error) {
+                document.getElementById('response').innerText = "请求失败: " + error.message;
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刮刮卡抽奖游戏</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+        }
+        .scratch-card {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            overflow: hidden;
+            background: url('scratch.png') no-repeat center center;
+            background-size: cover;
+        }
+        .scratch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 50%, #ccc 50%);
+            pointer-events: none;
+        }
+        .scratch-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120px;
+            height: 120px;
+            background: transparent;
+            border-radius: 50%;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+        .result {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="scratch-card" id="scratchCard">
+        <div class="result" id="result"></div>
+    </div>
+    <script>
+        function getRandomResult() {
+            const results = [
+                "皂幕山风景区", "盈香生态园", "美的鹭湖森林度假区", 
+                "泰康山生态旅游度假区", "高明世纪广场", "盈香九寨水城", 
+                "杨梅观音禅寺", "西坑水库", "云勇森林公园"
+            ];
+            return results[Math.floor(Math.random() * results.length)];
+        }
+
+        document.getElementById('scratchCard').addEventListener('click', function() {
+            const resultElement = document.getElementById('result');
+            resultElement.textContent = getRandomResult();
+        });
+    </script>
+</body>
+</html>

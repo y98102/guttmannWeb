@@ -1,0 +1,58 @@
+//------------------------------------年龄性别
+
+INSERT INTO imagecnt (dat, gdr, age, per)
+SELECT 
+    rizhi.dat AS date,
+    image.gdr,
+    image.age,
+    round(rizhi.Valid * image.per/10000,2) AS per
+FROM 
+    rizhi
+JOIN 
+    image ON 1=1;
+    
+//---------------------------------------来源地    
+INSERT INTO lydcnt
+SELECT 
+    rizhi.dat,
+    lyd.source,
+    round(rizhi.Valid * lyd.per,0) AS per
+FROM 
+    rizhi
+JOIN 
+    lyd ON 1=1; 
+    
+//---------------------------------------头像   
+INSERT INTO hdimgcnt
+SELECT 
+    rizhi.dat,
+    xg.xg,
+    round(rizhi.Valid * xg.per/10000,2) AS per
+FROM 
+    rizhi
+JOIN 
+    xg ON 1=1; 
+    
+//-----------------------------------------------------性格
+INSERT INTO xgcnt
+SELECT 
+    rizhi.dat,
+    xg.xg,
+    xg.color1,
+    xg.color2,
+    round(rizhi.Valid * xg.per/10000,2) AS per
+FROM 
+    rizhi
+JOIN 
+    xg ON 1=1; 
+    
+//------------------------------------------------------刷卡，扩样9到11倍
+INSERT INTO skcnt
+SELECT 
+    rizhi.dat,
+    sk.sk,
+    round(rizhi.Valid * sk.per/10000*(9 + RAND() * 2),0)
+FROM 
+    rizhi
+JOIN 
+    sk ON 1=1; 

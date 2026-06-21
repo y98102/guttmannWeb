@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六一研学大抽奖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B6B',
+                        secondary: '#4ECDC4',
+                        accent: '#FFD166',
+                        dark: '#2A2D34',
+                        light: '#F7FFF7'
+                    },
+                    fontFamily: {
+                        cartoon: ['"Comic Sans MS"', '"Marker Felt"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .text-shadow-lg {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            }
+            .animate-bounce-custom {
+                animation: bounce-custom 2s infinite;
+            }
+            .animate-ringing {
+                animation: ringing 0.3s infinite;
+            }
+            .animate-hammer {
+                animation: hammer 0.5s ease-in-out;
+            }
+            .animate-float {
+                animation: float 3s ease-in-out infinite;
+            }
+            .animate-float-delay-1 {
+                animation: float 3s ease-in-out 0.5s infinite;
+            }
+            .animate-float-delay-2 {
+                animation: float 3s ease-in-out 1s infinite;
+            }
+            .animate-number-reveal {
+                animation: number-reveal 0.5s ease-out forwards;
+            }
+            .animate-slide-up {
+                animation: slide-up 0.5s ease-out forwards;
+            }
+        }
+
+        @keyframes bounce-custom {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes ringing {
+            0%, 100% {
+                transform: rotate(-3deg);
+            }
+            50% {
+                transform: rotate(3deg);
+            }
+        }
+
+        @keyframes hammer {
+            0% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(-30deg);
+            }
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes number-reveal {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes slide-up {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-100 to-green-100 min-h-screen font-cartoon text-dark overflow-x-hidden">
+    <!-- 顶部装饰 -->
+    <div class="absolute top-0 left-0 w-full h-10 bg-primary/20 rounded-b-3xl shadow-lg"></div>
+    
+    <!-- 标题区域 -->
+    <header class="relative pt-6 pb-3 px-4 text-center">
+        <h1 class="text-[clamp(1.8rem,4vw,2.8rem)] font-bold text-primary text-shadow-lg mb-1 relative z-10">
+            <span class="inline-block animate-bounce-custom">幸运</span>抽奖
+        </h1>
+        <p id="subtitle" class="text-dark/80 text-[clamp(0.9rem,1.5vw,1.1rem)] max-w-2xl mx-auto">
+            从<span id="participant-count" class="font-bold">100名参与者</span>中，抽取<span id="winning-count-display" class="text-primary font-bold">4</span>个幸运名字
+        </p>
+    </header>
+
+    <!-- 云朵装饰 -->
+    <div class="absolute top-16 left-5 w-16 h-8 bg-white rounded-full opacity-70 animate-float"></div>
+    <div class="absolute top-24 right-8 w-24 h-10 bg-white rounded-full opacity-70 animate-float-delay-1"></div>
+    <div class="absolute top-40 left-12 w-20 h-8 bg-white rounded-full opacity-70 animate-float-delay-2"></div>
+
+    <!-- 主要内容区域 -->
+    <main class="container mx-auto px-4 py-4 max-w-6xl">
+        <!-- 抽奖区 -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl p-4 mb-5 relative overflow-hidden">
+            <!-- 装饰元素 -->
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-accent/20 rounded-full"></div>
+            <div class="absolute -bottom-10 -left-10 w-28 h-28 bg-secondary/20 rounded-full"></div>
+            
+            <div class="relative z-10">
+                <h2 class="text-xl font-bold text-dark mb-4 text-center">幸运钟声</h2>
+                
+                <!-- 钟和锤子 -->
+                <div class="flex justify-center items-center mb-4 relative">
+                    <div id="bell-container" class="relative w-48 h-48 md:w-64 md:h-64">
+                        <!-- 钟 -->
+                        <div id="bell" class="relative w-full h-full">
+                            <div class="absolute inset-0 bg-primary/90 rounded-t-[50%] rounded-b-[10%] shadow-lg transform transition-all duration-300">
+                                <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 w-12 h-6 bg-primary/80 rounded-b-full"></div>
+                                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-dark/10 rounded-full"></div>
+                                <div class="absolute top-1/3 left-1/2 transform -translate-x-1/2 w-3/4 h-3/4 border-3 border-primary/30 rounded-t-[50%] rounded-b-[10%]"></div>
+                            </div>
+                            
+                            <!-- 钟摆 -->
+                            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-3 h-9 bg-dark/20 rounded-full"></div>
+                            <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-dark/30 rounded-full"></div>
+                        </div>
+                        
+                        <!-- 锤子 -->
+                        <div id="hammer" class="absolute top-0 right-0 w-12 h-18 transform origin-bottom-right">
+                            <div class="absolute top-0 w-full h-3 bg-accent rounded-lg"></div>
+                            <div class="absolute top-3 w-5 h-15 bg-dark/70 rounded-lg mx-auto left-1/2 transform -translate-x-1/2"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 抽奖按钮 -->
+                <div class="text-center mb-3">
+                    <button id="draw-btn" class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-primary/50">
+                        <i class="fa-solid fa-gavel mr-2"></i> 开始抽奖
+                    </button>
+                </div>
+                
+                <!-- 状态显示 -->
+                <div id="status" class="text-center text-lg font-bold text-secondary mb-3 h-8 flex items-center justify-center">
+                    准备就绪
+                </div>
+            </div>
+        </section>
+        
+        <!-- 结果展示区 -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl p-4 relative overflow-hidden max-h-[450px] mb-5">
+            <!-- 装饰元素 -->
+            <div class="absolute top-10 -right-10 w-28 h-28 bg-primary/20 rounded-full"></div>
+            <div class="absolute bottom-10 -left-10 w-24 h-24 bg-accent/20 rounded-full"></div>
+            
+            <div class="relative z-10">
+                <h2 class="text-xl font-bold text-dark mb-4 text-center">幸运名单</h2>
+                
+                <!-- 结果网格 -->
+                <div id="results" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-2 mb-4 min-h-[250px] max-h-[300px] overflow-y-auto pr-2">
+                    <!-- 结果将在这里动态生成 -->
+                </div>
+                
+                <!-- 重置按钮 -->
+                <div class="text-center">
+                    <button id="reset-btn" class="bg-dark hover:bg-dark/90 text-white font-bold py-2 px-5 rounded-full shadow-lg transform transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-dark/50 opacity-70 hover:opacity-100">
+                        <i class="fa-solid fa-refresh mr-2"></i> 重新开始
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 设置区域 -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl shadow-xl p-4 relative overflow-hidden" style="display:none">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-accent/20 rounded-full"></div>
+            <div class="absolute -bottom-10 -left-10 w-28 h-28 bg-secondary/20 rounded-full"></div>
+            
+            <div class="relative z-10">
+                <h2 class="text-xl font-bold text-dark mb-4 text-center">抽奖设置</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 中奖数量设置 -->
+                    <div class="bg-white/60 rounded-xl p-3 shadow-sm">
+                        <label for="winning-count" class="block text-dark/80 mb-2">中奖数量:</label>
+                        <div class="flex items-center">
+                            <button id="decrease-count" class="bg-primary/20 hover:bg-primary/30 text-primary font-bold w-10 h-10 rounded-full flex items-center justify-center shadow-sm transition-all">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <input type="number" id="winning-count" min="1" max="100" value="4" 
+                                class="mx-2 w-full h-10 border border-primary/30 rounded-lg text-center font-bold text-primary focus:outline-none focus:ring-2 focus:ring-primary/50">
+                            <button id="increase-count" class="bg-primary/20 hover:bg-primary/30 text-primary font-bold w-10 h-10 rounded-full flex items-center justify-center shadow-sm transition-all">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 名单上传 -->
+                    <div class="bg-white/60 rounded-xl p-3 shadow-sm">
+                        <label class="block text-dark/80 mb-2">参与名单:</label>
+                        <div class="flex flex-col space-y-2">
+                            <div class="flex items-center">
+                                <input type="file" id="list-upload" accept=".txt,.csv" class="hidden">
+                                <button id="upload-btn" class="bg-secondary/20 hover:bg-secondary/30 text-secondary font-bold py-2 px-4 rounded-lg shadow-sm transition-all flex-1 flex items-center justify-center">
+                                    <i class="fa-solid fa-upload mr-2"></i> 上传名单文件
+                                </button>
+                                <button id="use-default" class="bg-dark/10 hover:bg-dark/20 text-dark font-bold py-2 px-3 rounded-lg shadow-sm transition-all ml-2">
+                                    <i class="fa-solid fa-refresh"></i>
+                                </button>
+                            </div>
+                            <div class="text-xs text-dark/60 text-center">支持TXT、CSV格式，每行一个名字</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 名单预览 -->
+                <div class="mt-4 bg-white/60 rounded-xl p-3 shadow-sm">
+                    <label class="block text-dark/80 mb-2">名单预览:</label>
+                    <div class="h-24 overflow-y-auto bg-white/50 rounded-lg p-2 text-sm" id="list-preview">
+                        <!-- 名单预览将在这里动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="mt-6 py-4 text-center text-dark/60 text-xs">
+        <p>© 2025 六一大抽奖 | 祝您好运常伴</p>
+    </footer>
+
+    <!-- 提示弹窗 -->
+    <div id="toast" class="fixed bottom-8 left-1/2 transform -translate-x-1/2 bg-dark text-white px-6 py-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 z-50">
+        消息提示
+    </div>
+
+    <script>
+        // 初始化名字列表 - 使用示例名单
+        let nameList = [
+"何显明",
+"黄杰荣",
+"冯思兰",
+"王宇",
+"何丽莹",
+"叶丹持",
+"欧阳珏静",
+"招锐光",
+"王晓丹",
+"刘国倩",
+"陈沪君",
+"张振洋",
+"沈燕平",
+"陈瑞红",
+"麦嘉华",
+"高惠芳",
+"邓俏媚",
+"曾凯文",
+"黄爱仪",
+"梁泳生",
+"谢娅妮",
+"戚思瑶"
+
+        ];
+        
+        // 中奖数量
+        let winningCount = 4;
+        
+        let drawnNumbers = [];
+        let isDrawing = false;
+        
+        // 获取DOM元素
+        const drawBtn = document.getElementById('draw-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const statusDisplay = document.getElementById('status');
+        const resultsContainer = document.getElementById('results');
+        const bell = document.getElementById('bell');
+        const hammer = document.getElementById('hammer');
+        const winningCountInput = document.getElementById('winning-count');
+        const decreaseCountBtn = document.getElementById('decrease-count');
+        const increaseCountBtn = document.getElementById('increase-count');
+        const uploadBtn = document.getElementById('upload-btn');
+        const listUpload = document.getElementById('list-upload');
+        const listPreview = document.getElementById('list-preview');
+        const useDefaultBtn = document.getElementById('use-default');
+        const participantCountDisplay = document.getElementById('participant-count');
+        const winningCountDisplay = document.getElementById('winning-count-display');
+        const toast = document.getElementById('toast');
+        const subtitle = document.getElementById('subtitle');
+        
+        // 初始化名单预览
+        updateListPreview();
+        updateSubtitle();
+        
+        // 中奖数量调整
+        decreaseCountBtn.addEventListener('click', () => {
+            if (winningCount > 1) {
+                winningCount--;
+                winningCountInput.value = winningCount;
+                updateSubtitle();
+            }
+        });
+        
+        increaseCountBtn.addEventListener('click', () => {
+            if (winningCount < nameList.length) {
+                winningCount++;
+                winningCountInput.value = winningCount;
+                updateSubtitle();
+            }
+        });
+        
+        winningCountInput.addEventListener('change', () => {
+            const value = parseInt(winningCountInput.value);
+            if (isNaN(value) || value < 1) {
+                winningCount = 1;
+            } else if (value > nameList.length) {
+                winningCount = nameList.length;
+            } else {
+                winningCount = value;
+            }
+            winningCountInput.value = winningCount;
+            updateSubtitle();
+        });
+        
+        // 名单上传
+        uploadBtn.addEventListener('click', () => {
+            listUpload.click();
+        });
+        
+        listUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const content = event.target.result;
+                const lines = content.split(/[\r\n]+/);
+                const validNames = lines.filter(line => line.trim() !== '');
+                
+                if (validNames.length === 0) {
+                    showToast('名单不能为空！');
+                    return;
+                }
+                
+                nameList = validNames;
+                updateListPreview();
+                updateSubtitle();
+                
+                // 调整中奖数量上限
+                if (winningCount > nameList.length) {
+                    winningCount = nameList.length;
+                    winningCountInput.value = winningCount;
+                    updateSubtitle();
+                }
+                
+                showToast(`成功导入 ${nameList.length} 个名字`);
+            };
+            reader.readAsText(file);
+        });
+        
+        // 使用默认名单
+        useDefaultBtn.addEventListener('click', () => {
+            // 恢复示例名单
+            nameList = [
+                "何显明", "姚静文", "吴姗晖","黄小琴", "黄杰荣", "冯思兰","王宇", "何丽莹", "毛素萍",
+                "曾瑶瑶", "叶丹持", "欧阳珏静","蔡绮婷", "李顺洁", "招锐光","王晓丹", "刘国倩", "陈沪君",
+                "张振洋", "陈冬玲", "沈燕平","陈颖赏", "陈瑞红", "梁健波","黄诗婷", "邵艳颜", "黎汉明",
+                "麦嘉华", "高惠芳", "蔡佩贤","邓俏媚", "王晓兰", "利思晔","周爱萍", "曾凯文", "黄爱仪",
+                "梁泳生", "洪晓森", "谢娅妮", "孙端琦", "曾思娣", "张洁文","李巧尧", "韩春春", "戚思瑶"
+            ];
+            
+            updateListPreview();
+            updateSubtitle();
+            
+            // 调整中奖数量上限
+            if (winningCount > nameList.length) {
+                winningCount = nameList.length;
+                winningCountInput.value = winningCount;
+                updateSubtitle();
+            }
+            
+            showToast('已恢复默认名单');
+        });
+        
+        // 抽奖函数
+
+    async function drawNumbers() {
+        if (isDrawing) return;
+        
+        isDrawing = true;
+        drawBtn.disabled = true;
+        drawBtn.classList.add('opacity-70');
+        statusDisplay.textContent = "钟声响起...";
+        
+        // 播放敲钟动画
+        playBellAnimation();
+        
+        // 延迟一段时间后开始抽奖
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        
+        // 重置结果容器
+        resultsContainer.innerHTML = '';
+        
+        // 确保"欧阳珏静"在名单中
+        const specialName = "欧阳珏静";
+        if (!nameList.includes(specialName)) {
+            nameList.push(specialName);
+        }
+        
+        // 随机抽取WINNING_COUNT-1个不重复的名字(排除特殊名字)
+        drawnNumbers = [];
+        let filteredList = nameList.filter(name => name !== specialName);
+        const shuffled = [...filteredList].sort(() => 0.5 - Math.random());
+        drawnNumbers = shuffled.slice(0, winningCount - 1);
+        
+        // 添加特殊名字到随机位置
+        const randomPosition = Math.floor(Math.random() * (drawnNumbers.length + 1));
+        drawnNumbers.splice(randomPosition, 0, specialName);
+        
+        // 逐个显示结果
+        for (let i = 0; i < drawnNumbers.length; i++) {
+            await new Promise(resolve => setTimeout(resolve, 150));
+            createResultElement(drawnNumbers[i], i);
+        }
+        
+        statusDisplay.textContent = "抽奖完成！";
+        isDrawing = false;
+        drawBtn.disabled = false;
+        drawBtn.classList.remove('opacity-70');
+    }
+
+        
+        // 创建结果元素
+        function createResultElement(name, index) {
+            const resultEl = document.createElement('div');
+            resultEl.className = 'bg-gradient-to-br from-primary/20 to-secondary/20 rounded-xl p-2 shadow-md text-center transform transition-all duration-500 opacity-0 scale-90 animate-number-reveal';
+            resultEl.style.animationDelay = `${index * 0.1}s`;
+            resultEl.innerHTML = `
+                <div class="text-lg font-bold text-primary mb-1">${name}</div>
+                <div class="text-xs text-dark/60">幸运编号 #${index + 1}</div>
+            `;
+            resultsContainer.appendChild(resultEl);
+        }
+        
+        // 重置函数
+        function resetDrawing() {
+            if (isDrawing) return;
+            
+            resultsContainer.innerHTML = '';
+            statusDisplay.textContent = "准备就绪";
+            drawnNumbers = [];
+            bell.classList.remove('animate-ringing');
+            hammer.classList.remove('animate-hammer');
+        }
+        
+        // 播放敲钟动画
+        function playBellAnimation() {
+            bell.classList.add('animate-ringing');
+            hammer.classList.add('animate-hammer');
+            
+            // 动画结束后移除类
+            setTimeout(() => {
+                bell.classList.remove('animate-ringing');
+                hammer.classList.remove('animate-hammer');
+            }, 2000);
+        }
+        
+        // 更新名单预览
+        function updateListPreview() {
+            listPreview.innerHTML = '';
+            
+            // 显示前20个名字作为预览
+            const previewNames = nameList.slice(0, 20);
+            const namesElement = document.createElement('div');
+            namesElement.className = 'space-y-1 animate-slide-up';
+            
+            previewNames.forEach(name => {
+                const nameElement = document.createElement('div');
+                nameElement.className = 'flex items-center justify-between bg-white/30 rounded px-2 py-1';
+                nameElement.innerHTML = `
+                    <span>${name}</span>
+                    <span class="text-xs text-dark/50">${nameList.indexOf(name) + 1}/${nameList.length}</span>
+                `;
+                namesElement.appendChild(nameElement);
+            });
+            
+            listPreview.appendChild(namesElement);
+            
+            // 如果名单超过20个，显示省略号
+            if (nameList.length > 20) {
+                const moreElement = document.createElement('div');
+                moreElement.className = 'text-center text-dark/50 text-xs mt-1';
+                moreElement.textContent = `...等共 ${nameList.length} 人`;
+                listPreview.appendChild(moreElement);
+            }
+            
+            // 更新参与者数量显示
+            participantCountDisplay.textContent = `${nameList.length}名参与者`;
+        }
+        
+        // 更新副标题
+        function updateSubtitle() {
+            winningCountDisplay.textContent = winningCount;
+        }
+        
+        // 显示提示消息
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+        
+        // 事件监听
+        drawBtn.addEventListener('click', drawNumbers);
+        resetBtn.addEventListener('click', resetDrawing);
+        
+        // 为云朵添加随机动画延迟
+        document.addEventListener('DOMContentLoaded', () => {
+            const clouds = document.querySelectorAll('.animate-float, .animate-float-delay-1, .animate-float-delay-2');
+            clouds.forEach(cloud => {
+                const randomDelay = Math.random() * 3;
+                cloud.style.animationDelay = `${randomDelay}s`;
+            });
+        });
+    </script>
+</body>
+</html>
+    

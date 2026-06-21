@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API Example</title>
+</head>
+<body>
+    <h1>Send Request</h1>
+    <button id="sendRequest">Send Request</button>
+    <div id="response"></div>
+
+    <script>
+       document.getElementById('sendRequest').addEventListener('click', async function() {
+    const data = {
+        model: "qwen2.5:7b",
+        prompt: "What is sex?"
+    };
+
+    try {
+        const response = await fetch('b.php', {  // 调用后端 PHP 文件
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+
+        const contentType = response.headers.get('Content-Type');  // 获取响应头的 Content-Type
+        console.log('Response Content-Type:', contentType);
+
+        const result = await response.json();  // 获取后端返回的JSON数据
+
+        if (result.success) {
+            document.getElementById('response').textContent = result.response;
+        } else {
+            document.getElementById('response').textContent = `Error: ${result.error}`;
+        }
+    } catch (error) {
+        document.getElementById('response').textContent = `Request failed: ${error.message}`;
+    }
+});
+
+    </script>
+</body>
+</html>

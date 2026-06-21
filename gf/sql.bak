@@ -1,0 +1,34 @@
+//------------------------------------年龄性别
+
+INSERT INTO imagecnt (dat, gdr, age, per)
+SELECT 
+    rizhi.dat AS date,
+    image.gdr,
+    image.age,
+    round(rizhi.Valid * image.per/10000,2) AS per
+FROM 
+    rizhi
+JOIN 
+    image ON 1=1;
+    
+//---------------------------------------来源地    
+INSERT INTO lydcnt
+SELECT 
+    rizhi.dat,
+    lyd.source,
+    round(rizhi.Valid * lyd.per,0) AS per
+FROM 
+    rizhi
+JOIN 
+    lyd ON 1=1; 
+    
+//---------------------------------------头像   
+INSERT INTO hdimgcnt
+SELECT 
+    rizhi.dat,
+    hdimg.hdimg,
+    round(rizhi.Valid * hdimg.per/10000,2) AS per
+FROM 
+    rizhi
+JOIN 
+    hdimg ON 1=1; 

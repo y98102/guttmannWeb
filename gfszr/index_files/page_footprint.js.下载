@@ -1,0 +1,109 @@
+function adptrack(ws,s){
+	this.s=s;
+	this.ct=null;
+	this.g={};
+	this.set('PAGE.SYSTEM',ws);
+	
+	this.set('PAGE.PAGE_ID',PAGE_ID);
+	this.set('EXPAND.AD_ID',AD_ID);
+	this.set('EXPAND.AD_LOCATION_ID',AD_LOCATION_ID);
+	this.set('EXPAND.ACTIVITY_ID', ACTIVITY_ID);
+	this.set('SESSION.SESSION_ID',SESSION_ID);
+	this.set('PAGE.PAGE_URL',document.location.href);
+	
+	//if (document.getElementsByTagName('PAGE_ID') != null && document.getElementsByTagName('PAGE_ID').length == 1){
+	//	this.set('PAGE.PAGE_ID',document.getElementsByTagName('PAGE_ID')[0].innerHTML);
+	//}
+	this.set('PAGE.REFERRER_URL',document.referrer);
+	this.set('PAGE.CLIENT_TIME', this.getCurrentTime());
+};
+adptrack.prototype.set=function(key,value){
+	this.g[key]=value;
+};
+adptrack.prototype.pageCut=function(isc,level){
+	if(typeof isc=='number'){
+		this.set('isc',isc);
+		this.set('lev',level||0);
+	}
+};
+
+adptrack.prototype.es=function(s){
+	return typeof(encodeURIComponent)=='function'?encodeURIComponent(s):escape(s);
+};
+
+adptrack.prototype._track=function(){
+	this.send('FocPageServiceServlet');
+};
+adptrack.prototype.send=function(url){
+	if(window.location.href.indexOf('file:\/\/\/')==0)return;
+	var p=this.getG();
+	var u = url+(url.indexOf('?')>-1?url+'&'+p:'?'+p);
+	var IMAGE = new Image();
+	IMAGE.src=this.s+'/'+u+'&rnd='+Math.random();
+	//document.write(IMAGE.src);
+	//alert(IMAGE.src);
+};
+adptrack.prototype.getG=function(){
+	var p=[];
+	for(o in this.g){
+		p.push(o+'='+this.es(this.g[o]));
+	}
+	return p.join("&");
+};
+
+/**
+ * 获取当前格式化日期
+ * 格式为 yyyy-MM-dd HH:mm:ss.ms =>	2010-05-05 16:47:21.578	
+ */
+adptrack.prototype.getCurrentTime=function() {
+	var date = new Date();
+
+	var xYear=date.getFullYear();
+   
+    var xMonth=date.getMonth()+1;
+    if(xMonth<10){
+        xMonth="0"+xMonth;
+    }
+
+    var xDay=date.getDate();
+    if(xDay<10){
+        xDay="0"+xDay;
+    }
+
+    var xHours=date.getHours();
+    if(xHours<10){
+        xHours="0"+xHours;
+    }
+
+    var xMinutes=date.getMinutes();
+    if(xMinutes<10){
+        xMinutes="0"+xMinutes;
+    }
+
+    var xSeconds=date.getSeconds();
+    if(xSeconds<10){
+        xSeconds="0"+xSeconds;
+    }
+
+    var xMSecond = date.getMilliseconds();
+    if(xMSecond<10) {
+		xMSecond="00"+xMSecond;
+    }else if(xMSecond<100) {
+		xMSecond="0"+xMSecond;
+    }
+
+    return xYear+"-"+xMonth+"-"+xDay+" "+xHours+":"+xMinutes+":"+xSeconds+"."+xMSecond;
+}
+
+//var serverURL = "http://IP:PORT/FocCollector";
+var focEnabled = false;
+
+var serverURL = "";
+//var serverURL = "http://IP:PORT/FocCollector/FocPageServiceServlet";
+
+if(typeof adptrack=='function'){
+	if(this.focEnabled) {
+		var _adpt=new adptrack('AD',this.serverURL);
+		_adpt._track();
+	}
+}

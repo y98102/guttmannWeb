@@ -1,0 +1,195 @@
+{
+  "3": {
+    "inputs": {
+      "seed": 282388537198295,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "136",
+        0
+      ],
+      "positive": [
+        "129",
+        0
+      ],
+      "negative": [
+        "108",
+        0
+      ],
+      "latent_image": [
+        "101",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "37": {
+    "inputs": {
+      "unet_name": "qwen\\qwen_image_edit_2509_fp8_e4m3fn.safetensors",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "38": {
+    "inputs": {
+      "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "39": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "60": {
+    "inputs": {
+      "filename_prefix": "qe2511",
+      "images": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "101": {
+    "inputs": {
+      "width": 1920,
+      "height": 1080,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "108": {
+    "inputs": {
+      "text": "多余的文字",
+      "clip": [
+        "38",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "129": {
+    "inputs": {
+      "prompt": "保持人物形象，服装不变，两位主角身着各自服装，保持自然站姿，互相微笑，肖像合照，他们之间有轻微身体互动，表现出友好和合作的氛围。背景为一个夜空的户外，很多星星，有布景、摄影机和灯光设备，远处可见工作人员忙碌的身影，营造出浓厚的电影制作氛围。道具包括导演的红色录音指示灯、摄影师的镜头设备、手持麦克风和演员的剧本。环境光线主要来自顶部布置的柔光灯，光线方向为45度斜射，亮度适中，色温偏向中性白光，阴影轻微且柔和，环境光与人物轮廓光协调融合。整体色彩以中性白、灰、棕为主，点缀色为红色和银色，营造出既专业又温馨的氛围。艺术风格为电影感与商业视觉相结合，通过精准构图和丰富细节增强代入感。镜头机位为中景水平视角，略微向人物群中心倾斜，以确保人物和背景的平衡呈现。整体基调温馨而专注，强调团队合作与电影制作的动人瞬间。",
+      "clip": [
+        "38",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ],
+      "image1": [
+        "143",
+        0
+      ],
+      "image2": [
+        "139",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "_meta": {
+      "title": "TextEncodeQwenImageEditPlus"
+    }
+  },
+  "136": {
+    "inputs": {
+      "lora_name": "qwen\\Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+      "strength_model": 1,
+      "model": [
+        "37",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "139": {
+    "inputs": {
+      "image": "test_20251231161633_00001.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "141": {
+    "inputs": {
+      "theme": "保持上传图片人物样貌，服装不变，他们在一个片场上合照",
+      "prompt_mode": "poster"
+    },
+    "class_type": "guttmannAiOptimizer",
+    "_meta": {
+      "title": "🎨 guttmannAiOptimizer (Normal/Poster + Prompt View)"
+    }
+  },
+  "142": {
+    "inputs": {
+      "text_0": "这张海报展示了一群演员在片场的合照。背景是一座布景精美的19世纪欧洲风格建筑，墙壁上贴着老式壁纸，角落摆放着古董家具，营造出浓厚的复古氛围。主体人物是四位主角，他们站在前景，表情自然、充满自信，彼此之间的位置关系错落有致，展现出团队的默契感。演员们穿着电影拍摄时的戏服，分别为一位穿着维多利亚式长裙的女士、一位西装笔挺的绅士、一位身着探险家风格外套的青年，以及一位佩戴复古眼镜的学者。他们的服装材质细腻，如羊毛、丝绒与皮革，纹理清晰，色彩偏向大地色与深红色系，与背景的木质色调协调融合。海报上方居中是标题“电影盛宴”，字体为衬线体，字重中等，颜色为哑金色，与背景的暖色调形成对比。副标题“演员全家福”位于标题下方，字体为无衬线体，颜色为深棕色，排列方式为水平居中。画面中央下方有一行介绍文字“我们为角色而来”，字体为现代简洁风格，字重较轻，颜色为白色，排列方式为居中，与背景的暖色调形成鲜明对比。整体画面光线柔和，采用低角度顶光源，营造出温馨的氛围感，阴影柔和，背景中的景深空间层次分明。色彩主调为暖棕与深红，辅色为米黄与绿色，点缀色为金色，整体氛围充满戏剧张力与怀旧感。艺术风格偏向电影感与复古风格，镜头机位采用中景视角，突出人物的主体性与环境的细节。整体氛围温暖而富有情感，观众能感受到拍摄片场的热闹与团结。",
+      "text": [
+        "141",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "143": {
+    "inputs": {
+      "image": "wan22_00017.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  }
+}

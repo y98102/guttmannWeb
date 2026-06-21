@@ -1,0 +1,47 @@
+{
+  "10": {
+    "inputs": {
+      "audio": "新闻女声.WAV",
+      "audioUI": ""
+    },
+    "class_type": "LoadAudio",
+    "_meta": {
+      "title": "加载音频"
+    }
+  },
+  "11": {
+    "inputs": {
+      "text": "您好，我是中国移动拟真营销员，是您的专属智能销售分身，能每天24小时为客户提供产品推广、售后咨询服务。",
+      "reference_text": "",
+      "pitch": "moderate",
+      "speed": "moderate",
+      "max_tokens": 3000,
+      "batch_texts": "",
+      "temperature": 0.8,
+      "top_k": 50,
+      "top_p": 0.95,
+      "reference_audio": [
+        "10",
+        0
+      ]
+    },
+    "class_type": "SparkTTS_AdvVoiceClone",
+    "_meta": {
+      "title": "SparkTTS 高级语音克隆 🔊"
+    }
+  },
+  "17": {
+    "inputs": {
+      "filename_prefix": "audio/ComfyUI",
+      "audioUI": "",
+      "audio": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "SaveAudio",
+    "_meta": {
+      "title": "保存音频"
+    }
+  }
+}

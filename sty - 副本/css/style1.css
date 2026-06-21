@@ -1,0 +1,759 @@
+body, html{
+    width: 100%;
+    height: 100vh; /* 设置为视口高度 */
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* 禁止横向滚动 */
+    overflow-y: hidden;   /* 允许纵向滚动 */
+}
+body, div, dl, dt, dd, ul, ol, li, h1, h2, h3, h4, h5, h6, pre, form, fieldset, input, textarea, p, blockquote, th, td {
+	padding: 0;
+	margin: 0;
+}
+
+.smallest-screen {
+    position: fixed;
+    z-index: 999999;
+    width: 100%;
+    height: 100%;
+    background: url(../images/displaynone.png) no-repeat center #666;
+    display: none;
+}
+
+@media only screen and (max-width : 319px) {
+    .smallest-screen {
+        display: block;
+    } /*判断屏幕小于319px隐藏显示网站*/
+}
+
+/* 修改webmain样式，添加隐藏滚动条的代码 */
+.webmain {
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    height: 85vh;
+    /* 隐藏滚动条 - Chrome, Safari, Edge */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+}
+
+/* 隐藏WebKit浏览器的滚动条 */
+.webmain::-webkit-scrollbar {
+    display: none;
+}
+
+/* 可选：为Firefox设置滚动条宽度为0 */
+.webmain {
+    scrollbar-width: none;
+}
+.intopadv {
+    height: 10vh;
+    line-height: 30px;
+    background: #444444;
+    color: #999;
+    text-align: right;
+}
+
+.intopadv .content {
+    position: relative;
+    top: 2vh;
+    height:8vh;
+}
+
+.content {
+    width: 100%; 
+    margin: 10 auto; 
+    box-sizing: border-box; 
+    padding: 10 10;
+    text-align: center;
+    line-height: 30px;
+    font-size: 30px;
+    color: #eeecec;
+    height: auto;   /* 先别用固定高度 */
+    overflow: visible;
+}
+
+.header {
+    height: 6vh;
+    background: #313131;
+}
+
+.header .logo {
+    float: left;
+    height: 50px;
+    padding: 10px 0;
+    box-sizing: border-box;
+}
+
+.header .logo img {
+    height: 100%;
+    width: auto;
+    vertical-align: top;
+}
+
+.header .inmuen {
+    float: right;
+}
+
+.header .inmuen ul li {
+    margin-top: 5px;
+    display: block;
+    float: left;
+    font-size: 14px;
+    color: #f1f1f1;
+    padding: 0 30px;
+    line-height: 20px; /* 确保有足够的行高使链接可点击 */
+}
+
+.header .inmuen ul li a {
+    color: #fff !important;
+    text-decoration: none;
+    display: inline-block; /* 确保链接作为块级元素可点击 */
+    padding: 3px 0; /* 增加点击区域 */
+}
+
+.header .inmuen ul li:hover {
+    color: #ccc;
+}
+
+.header .inmuen ul li.on {
+    color: #ccc;
+}
+
+/* 下拉菜单样式 */
+.header .inmuen ul li.dropdown {
+    position: relative;
+}
+
+.header .inmuen ul li.dropdown .dropbtn {
+    cursor: pointer;
+}
+
+.header .inmuen ul li.dropdown .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #313131;
+    min-width: 120px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.header .inmuen ul li.dropdown .dropdown-content a {
+    color: #fff !important;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: center;
+}
+
+.header .inmuen ul li.dropdown .dropdown-content a:hover {
+    background-color: #555;
+}
+
+.header .inmuen ul li.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.middle_holder {
+    display: inline-block;
+    font-size: 0;
+    width: 0;
+    height: 50px;
+    vertical-align: middle;
+}
+
+.middle {
+    display: inline-block;
+    vertical-align: middle;
+    width: 100%;
+}
+
+.nav_handle {
+    display: none;
+    position: relative;
+    width: 27px;
+    padding: 0 15px;
+    cursor: pointer;
+    float: right;
+}
+
+.nav_handle b {
+    width: 27px;
+    height: 10px;
+    position: relative;
+}
+
+.nav_handle b i {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #fff;
+    top: 0;
+    -webkit-transform-origin: 29% 50%;
+    transform-origin: 29% 50%;
+    transition: all .3s ease;
+    -webkit-transition: all .3s ease;
+}
+
+.nav_handle b .l_2 {
+    top: auto;
+    bottom: 0;
+}
+
+.nav_handle.on b i {
+    transform: rotate(45deg);
+    background: #0070c9;
+}
+
+.nav_handle.on b .l_2 {
+    transform: rotate(-45deg);
+}
+
+.clean {
+    clear: both;
+}
+
+.white {
+    color: #fff !important;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+.banner {
+    top:0vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    min-height: 300px; /* 设置一个最小高度 */
+}
+
+.banner .swiper-wrapper {
+    width: 100%;
+    height: 100%;
+}
+
+.banner .swiper-slide {
+    width: 100%;
+    float: left;
+}
+.header .inmuen ul li a {
+    color: #fff !important;
+    text-decoration: none; /* 可选：移除下划线 */
+}
+
+.header .inmuen ul li a:hover {
+    color: #ccc !important; /* 可选：悬停效果 */
+}
+
+.content{ width: 100%; height: 80vh; overflow: hidden; }
+
+.footer {position: fixed; /* 固定footer在底部 */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 8vh;
+    background: rgb(49, 49, 49,0.95);
+    text-align: center;
+    z-index: 10000;
+}   
+.footer .fnav{ width: 20%; float: left; }
+.footer .fnav .tit{ height: 20px; line-height: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: bold; margin-bottom: 10px; color: #000; }
+.footer .fnav .tit span{ display: none; width: 10px; text-align: center; font-weight: lighter; }
+.footer .fnav .nr a{ height: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; line-height: 15px; color: #333; font-size: 15px;}
+.footer .fnav .nr a:hover{ text-decoration: underline; }
+.footer .fwz{ padding: 10px 0; line-height: 22px; margin-top: 20px; border-bottom: 1px solid #dfdfdf; color: #666; }
+.footer .banq{ padding: 10px 0; line-height: 22px; color: #999; }
+
+
+
+.banner .pagination{ position: absolute; width: 100%; text-align: center; line-height: 30px; bottom: 12vh; left: 0; z-index: 999; }
+.banner .pagination .swiper-pagination-switch{ width: 40px; height: 4px; background: #fff; display: inline-block; margin: 0 10px; opacity: .5; }
+.banner .pagination .swiper-pagination-switch.swiper-active-switch{ opacity: 1; }
+.banner img{ width: 100%; height: auto; }
+
+.inpro{ padding: 10px; bottom:5vh; }
+.inpro ul li{ display: block; width: 50%; position: relative; float: left; padding: 10px; box-sizing: border-box; }
+.inpro ul li .tit{ position: absolute; left: 0; top: 50px; padding: 0 20px; box-sizing: border-box; height: 45px; line-height: 45px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 30px; color: #000; width: 100%; text-align: center; }
+.inpro ul li .jj{ position: absolute; left: 0; top: 95px; padding: 0 20px; box-sizing: border-box; height: 30px; line-height: 30px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 18px; color: #000; width: 100%; text-align: center; }
+.inpro ul li .more{ display: block; position: absolute; left: 0; top: 145px; padding: 0 20px; box-sizing: border-box; height: 30px; line-height: 30px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: #0070c9; width: 100%; text-align: center; }
+.inpro ul li .more:hover{ text-decoration: underline; }
+.inpro ul li .pic{ overflow: hidden; height: 556px;  }
+.inpro ul li .pic img{ width: 926px; height: 556px; max-width: initial; transition: all 5s; position: relative; left: 50%; margin-left: -463px; }
+.inpro ul li:hover img{ transform: scale(1.1,1.1); }
+
+.image-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-height: 80vh; /* 设置最大高度为屏幕高度的 80% */
+  overflow-y: auto; /* 当内容超出时启用垂直滚动 */
+}
+
+.image-gallery a {
+  width: calc(20% - 10px);  /* 每行最多5张，计算图片宽度 */
+  height: auto;  /* 保持图片比例 */
+  object-fit: contain;  /* 确保图片按照原比例显示 */
+}
+
+
+    /* 用于显示图片的详细信息 */
+    .image-info {
+      display: none;
+      position: fixed;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      z-index: 1000;
+    }
+
+    /* 表单容器布局 */
+
+.form-row { display: flex; justify-content: space-between; width: 100%; }
+.form-col { width: 45%; display: flex; flex-direction: column; align-items: center; }
+
+.form-container {
+    width: 60%;
+    margin: 5px auto; overflow-y: auto; 
+    display: flex; flex-direction: column; 
+    align-items: center;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    bottom:10vh;
+}
+
+/* 功能区域样式 */
+.function-section {
+    width: 90%; /* 设置一致的宽度 */
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.function-section h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 分辨率选择按钮样式 */
+.resolution-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.preset-btn {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    color: #333;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    width: auto;
+    height: auto;
+}
+
+.preset-btn:hover {
+    background-color: #f0f0f0;
+    border-color: #0070c9;
+}
+
+.preset-btn.active {
+    background-color: #0070c9;
+    color: #fff;
+    border-color: #0070c9;
+}
+
+/* 文件上传按钮样式 - 参考01ti2i.php */
+.file-upload-btn {
+    border: 2px dashed #e0e0e0;
+    border-radius: 6px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
+}
+
+.file-upload-btn:hover {
+    background-color: #f0f0f0;
+    border-color: #3f382e;
+}
+
+.file-upload-btn input[type="file"] {
+    display: none;
+}
+        
+        /* 隐藏默认的Faces相关输入框 */
+        .faces-hidden-inputs {
+            display: none;
+        }
+
+/* 主按钮样式 */
+.primary-btn {
+    padding: 12px 24px;
+    background-color: rgb(49, 49, 49, 0.95);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.primary-btn:hover {
+    background-color: rgb(39, 39, 39, 0.95);
+}
+
+.primary-btn.large {
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+/* 表单组样式 */
+.form-group {
+    margin-bottom: 1vh; /* 将间距从15px改为7.5px，拉近一半 */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+    /* 修改loading-bar样式，将边框改为黑色 */
+    .loading-bar {
+      width: 500px;
+      height: 40px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(45deg, #313131, #686868, #bababa);
+      box-shadow: 0 0 15px rgba(160, 160, 160, 0.5), 0 0 30px rgba(160, 160, 160, 0.2), inset 0 0 10px rgba(160, 160, 160, 0.1);
+      position: relative;
+      margin: 30px auto 20px;
+      border: 2px solid #000000; /* 将边框改为纯黑色 */
+    }
+    
+    /* 修改text类样式，将字体改为黑色并移除发光效果 */
+    .text {
+      color: #000000; /* 改为纯黑色 */
+      font-family: Arial, sans-serif;
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: 18px;
+      text-shadow: none; /* 移除文字发光效果 */
+    }
+    
+    /* 添加进度条内部的闪光效果 */
+    .fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent); /* 调整闪光亮度 */
+      transform: skewX(-20deg);
+      animation: shine 2.5s infinite;
+    }
+    
+    @keyframes gradientMove {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes shine {
+      0% { left: -100%; }
+      100% { left: 150%; }
+    }
+    
+    .text {
+      color: #010d0f;
+      font-family: Arial, sans-serif;
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: 18px;
+      text-shadow: 0 0 10px rgba(0, 234, 255, 0.7); /* 添加文字发光效果 */
+    }
+    
+    /* 调整容器为完全居中显示 */
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center; /* 添加垂直居中 */
+      text-align: center;
+      width: 100%; /* 确保容器宽度足够 */
+      bottom: 10vh;
+    }
+    
+    /* 调整text类样式，确保文字在元素内完全居中 */
+    /* 修改text类颜色为rgb(4, 35, 64) */
+    .text {
+      color: rgb(4, 35, 64);
+      font-family: Arial, sans-serif;
+      margin: 10px 0;
+      text-align: center;
+      font-size: 18px;
+      text-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    
+    /* 修改进度条边框颜色为rgb(4, 35, 64) */
+    .loading-bar {
+      width: 500px;
+      height: 40px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(45deg, rgb(4, 35, 64), rgb(140, 240, 250),rgb(6, 50, 90));
+      box-shadow: 0 0 15px rgba(160, 160, 160, 0.5), 0 0 30px rgba(160, 160, 160, 0.2), inset 0 0 10px rgba(160, 160, 160, 0.1);
+      position: relative;
+      margin: 20px auto;
+      border: 2px solid rgb(4, 35, 64); /* 修改为指定的rgb颜色 */
+    }
+    
+    /* 调整h2标题样式，与新的颜色主题保持一致 */
+    .container h2 {
+      color: rgb(4, 35, 64);
+      text-align: center;
+      margin: 15px 0;
+      text-shadow: none;
+      font-size: 20px;
+      line-height: 1.6;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* 调整链接样式，与新的颜色主题保持一致 */
+    .container h2 a {
+      color: rgb(4, 35, 64);
+      text-decoration: underline;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-shadow: none;
+    }
+    
+    .container h2 a:hover {
+      color: rgb(10, 50, 85); /* 悬停时稍微变亮 */
+      text-shadow: none;
+    }
+
+    
+
+/* ✅ 视频网格容器 */
+.video-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 每行 4 张 */
+  gap: 10px;
+  left:5%;
+  padding: 20px;
+  position: absolute;top: 22vh;width:90%;
+  overflow-y: scroll;  
+  bottom: 10vh;
+}
+
+.video-gallery::-webkit-scrollbar {
+  display: none;                /* ✅ Chrome/Safari 隐藏滚动条 */
+}
+
+/* ✅ 每个视频方块 */
+.video-item {
+  position: relative;
+  aspect-ratio: 1 / 1; /* ✅ 方形比例 */
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+  border: 1px solid #444;
+  transition: transform 0.2s ease;
+  height:40vh;
+}
+
+
+.video-item:hover {
+  transform: scale(1.02);
+}
+
+/* ✅ 视频本身 */
+.video-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ✅ 工具栏（悬浮显示） */
+.video-toolbar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 100;
+}
+.video-item:hover .video-toolbar {
+  opacity: 1;
+}
+.video-toolbar button {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  z-index: 101;  
+}
+.video-toolbar button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ✅ 信息浮层 */
+.video-info-box {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.pagination1 {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  right:10%;
+  z-index: 10;
+  color: #000000;
+  font-size: 14px;
+}
+
+
+
+.pagination1 a {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 4px 10px;
+  color: #000000;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.pagination1 a:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.pagination1 .disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ✅ 弹窗遮罩层 */
+.video-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* ✅ 弹出的播放容器 */
+.video-popup {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+
+/* ✅ 保持视频原比例显示 */
+.video-popup video {
+  width: 100%;
+  height: auto;           /* ✅ 自动保持原始比例 */
+  display: block;
+}
+
+/* ✅ 点击遮罩层关闭时动画（可选） */
+.video-overlay.hide {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ✅ 关闭按钮样式 */
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 4px 10px;
+  z-index: 10;
+  transition: background 0.2s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+

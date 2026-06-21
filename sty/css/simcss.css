@@ -1,0 +1,220 @@
+@charset "utf-8";
+
+/* Reset CSS */
+body, h1, h2, h3, h4, h5, h6, hr, p, blockquote, dl, dt, dd, ul, ol, li, pre, form, fieldset, legend, button, input, textarea, th, td, iframe {
+    margin: 0;
+    padding: 0;
+}
+
+body, button, input, select, textarea {
+    font-size: 12px;
+    color: #444;
+    background: #fff;
+    font-family: 微软雅黑, Arial, Helvetica, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-size: 100%;
+    font-weight: normal;
+}
+
+fieldset, img {
+    border: 0;
+}
+
+img {
+    vertical-align: middle;
+}
+
+ol, ul, li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: #444;
+}
+
+a:hover {
+    color: #0070c9;
+}
+
+input, select, button {
+    vertical-align: baseline;
+    font-size: 100%;
+    border: none;
+    background: none;
+}
+
+textarea {
+    resize: none;
+    overflow: auto;
+}
+
+/* 清除浮动 */
+.clearfix:after {
+    content: "";
+    display: block;
+    height: 0;
+    clear: both;
+    visibility: hidden;
+}
+
+.clear {
+    clear: both;
+    height: 0;
+    font-size: 0;
+    overflow: hidden;
+}
+
+.clean {
+    display: block;
+    width: 100%;
+    clear: both;
+}
+
+.fl {
+    float: left;
+}
+
+.fr {
+    float: right;
+}
+
+/* 让页面始终填满屏幕 */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* 防止 body 滚动，滚动交给 .ctn */
+}
+
+/* 布局整体容器 */
+.webmain {
+    height: 100%;
+    display: flex;
+    flex-direction: column; /* 纵向排列子元素 */
+}
+
+/* 顶部广告栏 */
+.intopadv {
+    height: 70px;
+    background: #444444;
+    color: #fff;
+    text-align: center;
+    line-height: 70px;
+}
+
+.intopadv .content {
+    font-size: 24px;
+    width: 100%;
+}
+
+/* 头部导航栏 */
+.header {
+    height: 30px;
+    background: #313131;
+}
+
+.header .inmuen {
+    float: right;
+}
+
+.header .inmuen ul li {
+    display: block;
+    float: left;
+    font-size: 14px;
+    color: #f1f1f1;
+    padding: 0 30px;
+    margin-top: 5px;
+}
+
+.header .inmuen ul li:hover {
+    color: #ccc;
+}
+
+/* 内容区域（支持滚动） */
+.ctn {
+    flex: 1;
+    overflow: auto;
+    background: #ffffff; /* 背景色改为白色，提升可读性 */
+    padding: 20px; /* 给内容区加上适当的内边距 */
+    box-sizing: border-box; /* 确保内边距不会影响布局 */
+    border-radius: 8px; /* 给内容区添加圆角 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 增加阴影效果 */
+    margin: 10px; /* 给内容区添加外边距，使其与其他元素分隔 */
+    background: #f9f9f9; /* 微微灰色背景 */
+    color: #333; /* 文本颜色 */
+    font-size: 16px; /* 适当的字体大小 */
+    line-height: 1.6; /* 增加行间距，提高可读性 */
+}
+
+.ctn p {
+    margin-bottom: 20px; /* 为段落增加下边距，增强间距感 */
+}
+
+.ctn h1, .ctn h2, .ctn h3 {
+    color: #444; /* 标题颜色稍深 */
+    margin-bottom: 10px;
+}
+
+.ctn a {
+    color: #0070c9; /* 链接颜色 */
+    text-decoration: none; /* 去掉链接的下划线 */
+}
+
+.ctn a:hover {
+    color: #005fa3; /* 悬停时颜色变化 */
+    text-decoration: underline; /* 悬停时添加下划线 */
+}
+
+
+/* 底部信息栏 */
+.footer {
+    height: 50px;
+    background: #313131;
+    text-align: center;
+    padding: 10px 0;
+    color: #999;
+}
+
+/* 响应式导航按钮（移动端适配） */
+.nav_handle {
+    display: none;
+    position: relative;
+    width: 27px;
+    padding: 0 15px;
+    cursor: pointer;
+    float: right;
+}
+
+.nav_handle b {
+    width: 27px;
+    height: 10px;
+    position: relative;
+}
+
+.nav_handle b i {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #fff;
+    top: 0;
+    transition: all .3s ease;
+}
+
+.nav_handle b .l_2 {
+    top: auto;
+    bottom: 0;
+}
+
+.nav_handle.on b i {
+    transform: rotate(45deg);
+    background: #0070c9;
+}
+
+.nav_handle.on b .l_2 {
+    transform: rotate(-45deg);
+}

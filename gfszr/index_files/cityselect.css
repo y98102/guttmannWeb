@@ -1,0 +1,60 @@
+/* citySelector */
+.citySelector{background:#fff;text-align:left;}
+.cityslide{width:250px;list-style:none;margin:0;padding:0;border:1px solid #B3CDC0;box-shadow:2px 2px 3px rgba(0,0,0,0.3);overflow:auto;max-height:300px;}
+.cityslide li{list-style:none;overflow:hidden;height:30px;padding:0px 10px;line-height:30px;}
+.cityslide li.on{background:#f10631;color:#fff;cursor:pointer;}
+.cityslide li:hover{background:#f10631;color:#fff;cursor:pointer;}
+.cityslide li b{font-weight:normal;}
+.cityslide li.empty{background:#fff2e8;color:#666;}
+.cityslide li.empty em{color:red;font-style:normal;}
+.cityname{float:left;}
+.cityspell{float:right;}
+.cityBox{width:582px;border:1px solid #cecece;overflow:hidden;box-shadow:2px 2px 3px rgba(0,0,0,0.3);border-radius:8px;}
+.cityBox ul{margin:0;padding:0;overflow:hidden;background-color:#fffafa;}
+.cityBox ul li:first-child{margin-left:5px;}
+.cityBox ul li{margin-left:18px;float:left;list-style:none;padding:5px;border-bottom:1px solid #DDD;cursor:pointer;display:inline;}
+.cityBox ul li.on{border-bottom-color:#f10631;position:relative;color:#f10631;}
+.hide{display:none;}
+p.tip{color:#999;line-height:20px;padding:5px;margin:0;text-indent:3px;}
+.hotCity{border-top:1px solid #DDD;margin-top:-1px;clear:left;overflow:hidden;padding-bottom:10px;padding-top:10px;_margin-bottom:8px;}
+.cityTab{overflow:hidden;}
+.cityTab dl{margin:0;padding:0 0 0 10px;overflow:hidden;}
+.cityTab dl dt{float:left;padding-left:0px;color:#f10631;margin-top:1px;text-indent:5px;line-height:25px;font-size:14px;width:20px;}
+.cityTab dl dd{margin-left:12px;float:left;width:506px;}
+.cityTab dl dd a{padding-left:1px;min-width:66px;line-height:25px;display:inline-block;color:#333;text-decoration:none;}
+.cityTab dl dd a:hover{background-color:#E84545;border-radius:4px;color:white}
+.cityinput{padding-left: 2px; background: url(T1EPyLXm0hXXXXXXXX-200-100.png) no-repeat 150px 5px; border: 1px solid #D8D8D8; }
+.citySelect_inputBox_checkCode {
+	border: 1px solid #cecece;
+	outline: none;
+	min-width: 500px;
+	width: 573px;
+	height: 31px;
+	padding-left: 10px;
+	position: relative;
+	border-radius:8px;
+	top:10px;
+	left:25px;
+}
+.confirmButton{
+	font-size: 16px;
+	color: #FFFFFF;
+	text-align: center;
+	position: relative;
+	background: #FF6150;
+	background: linear-gradient(90deg, #FF6150 0%, #EB4D3C 100%);
+	color: #FFFFFF;
+	text-align: center;
+	border: 1px solid #EE6723;
+	width: 220px;
+	border-radius: 4px;
+	margin: 20px auto 0 auto;
+}
+
+.confirmButton:hover{cursor:pointer;}
+
+/*爱心版*/
+.loveVersion .cityTab dl dd a{padding-left: 10px;}
+.loveVersion .confirmButton{font-size: 22px;}
+.loveVersion .cityBox{font-size: 20px;}
+/*爱心版*/

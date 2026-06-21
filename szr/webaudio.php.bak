@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音频转字幕</title>
+</head>
+<body>
+    <h1>音频转字幕</h1>
+    <button id="start">开始识别</button>
+    <p id="transcript"></p>
+
+    <script>
+        const startButton = document.getElementById('start');
+        const transcriptElement = document.getElementById('transcript');
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            transcriptElement.textContent += transcript + ' ';
+        };
+
+        startButton.onclick = () => {
+            recognition.start();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #003366;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .result {
+    position:absolute;
+    top:17.5vw;
+    height: 4vw;
+    margin-bottom: 10px;
+    padding: 15px;
+    width: 49vw;
+    background: #002244;
+    border-radius: 10px;
+  }
+  
+
+  .table {
+    width: 50vw;
+    position: absolute;
+    top: 23.5vw;
+    height:14vw;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 0.5vw;
+    background: radial-gradient(circle, #1c75bc, #003366);
+    border-radius: 20px;
+    padding: 0.5vw;
+    box-sizing: border-box;
+    justify-items: center;
+    align-items: center;
+  }
+  
+  
+  .bet-area {
+    width: 14vw;
+    height: 6vw;
+    line-height: 6vw; /* 与高度一致实现垂直居中 */
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid #fff;
+    border-radius: 10px;
+    text-align: center;    
+    font-size: 1.5vw;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .bet-area:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+  
+  .chip-container {
+    position: absolute;
+    top: 42vw;
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    /*border: 2px solid white;*/
+  }
+  
+  .chip {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 60px;
+    font-weight: bold;
+    cursor: pointer;
+    border: 2px solid #fff;
+    transition: transform 0.2s;
+  }
+  
+  .chip:hover {
+  box-shadow: 0 0 10px 2px gold;
+}
+  
+  .chip.selected {
+    box-shadow: 0 0 10px 3px yellow;
+  }
+  
+  .btn {
+    margin-top: 15px;
+    background: #ffcc00;
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  
+
+
+/* 缩小 table 高度 */
+.game-table {
+    height: 200px;          /* 你想要的高度，可以自己调整 */
+    max-height: 200px;
+    overflow: hidden;       /* 防止内容撑开 */
+    /* 你也可以设置宽度 */
+  }
+  
+ .card-display {
+  display: flex;
+  position:absolute;
+  /*border: 2px solid white;*/
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 30px;
+  margin-bottom: 10px;
+  width: 50vw;
+  top:1vw;
+  height: 15vw;
+  padding: 10px 0;
+  background-color: transparent;
+  /* 不设置固定height，允许内容撑开 */
+}
+
+
+  
+.card-group {  
+  text-align: center;
+  min-width: 200px;
+  /*border: 2px solid white;*/
+}
+
+  
+  .card-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+  }  
+
+  .card {
+    width: 7vw;
+    height: calc(width/5*7);
+    flex-shrink: 0;
+  }
+  
+  .card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+.border-box {
+    position: absolute;
+    background-color: transparent;
+    border: 2px solid white;
+    border-radius: 15px;
+    z-index: 999;
+    pointer-events: none;
+  }
+  
+  /* 顶部边框 */
+  .tld {
+    top: 1vw;
+    left: 1vw;
+    width: 23vw;
+    height: 22vw;
+    padding: 0.5vw;
+    box-sizing: border-box;
+   
+  }
+  
+  /* 底部边框 */
+  .bld{
+    bottom: 1vw;
+    left: 1vw;
+    width: 23vw;
+    height: 22vw;
+  }
+  
+  /* 左侧边框 */
+  .trd {
+    top: 1vw;
+    right: 1vw;
+    width: 23vw;
+    height: 22vw;
+  }
+  
+  /* 右侧边框 */
+  .brd {
+    bottom: 1vw;
+    right: 1vw;
+    width: 23vw;
+    height: 22vw;
+    overflow-y: auto;      /* 启用垂直滚动条 */
+    display: flex;
+    flex-direction: column;
+  }
+  
+
+  #total-bet-display {
+  position: absolute;
+  top: 38vw;
+  width:49vw;
+  left: 25vw;
+  display: flex;
+  flex-wrap: wrap; /* 支持换行 */
+  gap: 10px;        /* 元素间距 */
+  /*border: 2px solid white;*/
+  justify-content: center;
+  align-items: center;
+}
+
+#total-bet-display button {
+  padding: 6px 12px;
+  background-color: #ff6666;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1vw;
+  transition: background-color 0.3s;
+}
+
+#total-bet-display button:hover {
+  background-color: #cc3333;
+}
+
+#grid_result {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+#grid_result td {
+  border: 1px solid #ccc;
+  width: 5%;
+  height: 5%;
+  padding: 0;
+}

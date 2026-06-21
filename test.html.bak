@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch API Example</title>
+    <style>
+        #response {
+            white-space: pre-wrap; /* 保持换行格式 */
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Send Request</h1>
+    <button id="sendRequest">Send Request</button>
+    <div id="response"></div>
+
+    <script>
+        let conversationHistory = ''; // 用于保存多轮对话的内容
+
+        document.getElementById('sendRequest').addEventListener('click', async function() {
+            const data = {
+                model: "qwen2.5:7b",
+                prompt: "What is sex?"
+            };
+
+            try {
+                const response = await fetch('http://36.212.39.149:11434/api/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    const contentType = response.headers.get('Content-Type');
+
+                    if (contentType && contentType.includes('application/x-ndjson')) {
+                        const reader = response.body.getReader();
+                        const decoder = new TextDecoder();
+                        let done = false;
+                        let responseText = '';
+
+                        // 按行读取响应内容并解析
+                        while (!done) {
+                            const { value, done: doneReading } = await reader.read();
+                            done = doneReading;
+
+                            // 解码当前的文本块并按行处理
+                            const chunk = decoder.decode(value, { stream: true });
+                            const lines = chunk.split('\n');
+
+                            lines.forEach(line => {
+                                if (line.trim()) {
+                                    try {
+                                        const jsonPart = JSON.parse(line);
+                                        if (jsonPart.response) {
+                                            responseText += jsonPart.response; // 不加空格
+                                        }
+                                    } catch (error) {
+                                        console.error('Error parsing response part:', error);
+                                    }
+                                }
+                            });
+                        }
+
+                        // 更新对话历史
+                        conversationHistory += `User: ${data.prompt}\nBot: ${responseText}\n\n`;
+
+                        // 显示完整的对话历史
+                        document.getElementById('response').textContent = conversationHistory;
+                    } else {
+                        document.getElementById('response').textContent = `Unexpected response type: ${contentType}`;
+                    }
+                } else {
+                    document.getElementById('response').textContent = `Error: ${response.status}`;
+                }
+            } catch (error) {
+                document.getElementById('response').textContent = `Request failed: ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+{
+  "3": {
+    "inputs": {
+      "seed": 698940238924524,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "136",
+        0
+      ],
+      "positive": [
+        "129",
+        0
+      ],
+      "negative": [
+        "108",
+        0
+      ],
+      "latent_image": [
+        "101",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "3",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "37": {
+    "inputs": {
+      "unet_name": "qwen\\qwen_image_edit_2509_fp8_e4m3fn.safetensors",
+      "weight_dtype": "fp8_e4m3fn"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "38": {
+    "inputs": {
+      "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "39": {
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "60": {
+    "inputs": {
+      "filename_prefix": "qe2511",
+      "images": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "101": {
+    "inputs": {
+      "width": 1080,
+      "height": 1920,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "108": {
+    "inputs": {
+      "text": "多余的文字",
+      "clip": [
+        "38",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "129": {
+    "inputs": {
+      "prompt": "把图1的瓶子换成图2的瓶子，保持画面其他内容不变",
+      "clip": [
+        "38",
+        0
+      ],
+      "vae": [
+        "39",
+        0
+      ],
+      "image1": [
+        "143",
+        0
+      ]
+    },
+    "class_type": "TextEncodeQwenImageEditPlus",
+    "_meta": {
+      "title": "TextEncodeQwenImageEditPlus"
+    }
+  },
+  "136": {
+    "inputs": {
+      "lora_name": "qwen\\Qwen-Image-Edit-2509-Lightning-4steps-V1.0-bf16.safetensors",
+      "strength_model": 1,
+      "model": [
+        "37",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoraLoaderModelOnly"
+    }
+  },
+  "141": {
+    "inputs": {
+      "theme": "古龙水海报，主题为\"gutt mann 天然\"，参考权力的游戏场景，保持上传图片人物样貌，服装不变，女人赠送一小瓶圣水给男人，特写，背景是在山林和溪水。",
+      "prompt_mode": "poster"
+    },
+    "class_type": "guttmannAiOptimizer",
+    "_meta": {
+      "title": "🎨 guttmannAiOptimizer (Normal/Poster + Prompt View)"
+    }
+  },
+  "142": {
+    "inputs": {
+      "text_0": "这张海报以 \"gutt mann 天然\"为主题，结合《权力的游戏》的风格，画面中一位穿着传统服装的女性，优雅地将一小瓶圣水递给身旁的男性。两人表情庄重，目光交汇，传递出一种神圣的仪式感。女性服饰精致，采用绣花布料，搭配皮质腰带和银饰品，而男性则身着粗布长袍和皮靴，双手张开表示接受赠礼。背景中，山林苍翠，溪水潺潺，远处隐约可见巨石和松树，营造出一种原始而神秘的自然氛围。光线以柔和的自然光源为主，来自天空的金色阳光斜洒在两人身上，边缘形成柔和轮廓光，水面上反射着点点波光。整体色彩以冷色调为主，如深绿、浅蓝和灰色，点缀以金色和银色，突显神圣与自然的结合。画面采用特写镜头，强调人物细节和互动，艺术风格融合中世纪奇幻与自然主义。海报上的标题 \"gutt mann 天然\" 使用粗体无衬线字体，字体颜色为深绿色，排列在画面顶部，与背景融合，副标题 \"源自大自然的力量\" 使用较小字号，位于标题下方，颜色为浅金色，增强可读性。整体氛围庄重神秘，传达出产品纯净天然的理念。",
+      "text": [
+        "141",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Show Text 🐍"
+    }
+  },
+  "143": {
+    "inputs": {
+      "image": "qe2511_03946_.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  }
+}

@@ -1,0 +1,146 @@
+
+<!-- saved from url=(0166)https://ebanks.cgbchina.com.cn/adRuntime/AdRuntimeServlet?actionType=view&from=&adaId=adlogonpage001&adId=&viewParam=1_1_2_8_1_1_20px_30px_ffffff_020202_020202_FF0000 -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=GBK">
+
+<title>LianaMe广告运行系统</title>
+<style type="text/css">
+body{margin-top:0px;margin-left:0px;margin-bottom:0px;padding:0px;cursor:default;}
+.tdsel{
+   margin:1px;   
+   width:15px;
+   height:18px;
+   text-align:center;   
+   font:700 12px/20px "宋体",sans-serif;   
+   color:#fff;   
+   text-decoration:none;   
+   background:#000;   
+   border:1px solid #fff;   
+   filter:alpha(opacity=40);   
+   opacity:.4;  
+}
+td{
+   margin:1px;   
+   width:15px;
+   height:18px;
+   text-align:center;   
+   font:700 12px/20px "宋体",sans-serif;   
+   color:#fff;   
+   text-decoration:none;   
+   background:#666;   
+   border:1px solid #fff;   
+   filter:alpha(opacity=40);   
+   opacity:.4;  
+}
+</style> 
+<script type="text/javascript">
+		
+    var AD_LOCATION_ID='adlogonpage001';
+    var AD_ID = '202106213|';
+    var PAGE_ID = 'ADPAGE';
+    var SESSION_ID = 'sessionId';
+    var ACTIVITY_ID = 'AD1001132120210621201624|';
+    function goRedirect(adModel){
+		if(adModel.linkType=='0' || adModel.linkType=='2'){
+			var params = {};
+			if(adModel.productType=="productno"){
+ 				params.productno = adModel.productCode;
+ 			}else if(adModel.productType=="fundCode"){
+ 				params.fundCode = adModel.productCode;
+ 			}else{
+ 				params.productKey = adModel.productType;
+ 				params.productValue = adModel.productCode;
+ 			}
+ 			var systemFlag = getParam("from");
+ 			if(systemFlag!=null && systemFlag=="inm"){//来自内管系统调用
+ 				alert('该广告链接方式为内部链接，后台管理系统无法跳转至对应的网银功能页面!');
+				return false;
+ 			}else{
+ 				parent.openTrxWin(adModel.adItm,params);
+ 			}
+		}else if(adModel.linkType=='1'){
+			window.open(adModel.ADAddress);
+		}else{
+			return false;
+		}
+	}
+	function getParam(name) {
+        var reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg);
+        if (r != null){
+         	return (r[2]); 
+        }
+        return "";
+    }
+</script>
+<script type="text/javascript" language="javascript" src="./page_footprint.js.下载"></script>
+<script type="text/javascript">
+	var count = 0;
+	var total = 0;
+	var mt=false;//是否鼠标停留
+	var msgs = [
+	
+		{ title: '<img src="https://ebanks.cgbchina.com.cn/adRuntime/img/2024/11/202106213_00002034_18.jpg" alt="用广发抵押易，安心做生意" border=0 style="cursor:pointer" onclick=window.open("https://ebanks.cgbchina.com.cn/adRuntime/AdRuntimeServlet?actionType=click&adaId=adlogonpage001&adId=202106213&userId=${userid}&USER_ID=${userid}&EXPAND.AD_ID=202106213&EXPAND.AD_LOCATION_ID=adlogonpage001&SESSION.SESSION_ID=sessionId&FILTER.MVC_ID=ADMVC&EXPAND.ACTIVITY_ID=AD1001132120210621201624&url=http://www.cgbchina.com.cn/Info/24988285")>',
+		  alt:'用广发抵押易，安心做生意'},
+		{ title: ''}
+	];
+
+	function doOnload() {
+	
+			pi.style.bottom="6px"; 
+			//pi.style.top=document.documentElement.clientHeight - 20; 
+			document.getElementById('pi').style.display = "";
+		
+		total = msgs.length-1;
+		refreshDiv();
+		setInterval (refreshDiv,8*1000);
+	}
+
+	function refreshDiv() {
+		if(mt)return;
+		var msg = msgs[count];
+		for(var i=0;i<total;i++){
+			document.getElementById('img'+i).style.display = "none";
+		}
+		if(document.getElementById('img'+count)) document.getElementById('img'+count).style.display = "";
+			
+		count ++;
+			for(var i=1;i<=total;i++){
+				document.getElementById("td"+i).className="td";
+			}
+			document.getElementById("td"+count).className="tdsel";
+		
+		if (count >= msgs.length-1){
+			count = 0;
+		}
+	}
+	function show(k){
+		mt=true;
+		var s = k-1;
+		var msg = msgs[s];
+		
+			for(var i=1;i<=total;i++){
+				document.getElementById("td"+i).className="td";
+			}
+			document.getElementById("td"+k).className="tdsel";
+			document.getElementById("td"+k).title=msg.alt;
+		
+		for(var i=0;i<total;i++){
+			document.getElementById('img'+i).style.display = "none";
+		}
+		document.getElementById('img'+s).style.display = "";
+	}
+</script>
+<script src="chrome-extension://amkbmndfnliijdhojkpoglbnaaahippg/image/inject.js" id="imt-image-inject"></script></head>
+<body onload="doOnload()" marginwidth="0" marginheight="0">
+	<div id="title" style="margin:0 auto;OVERFLOW: hidden; WIDTH: 2000px; POSITION: absolute;">
+				<img id="img0" src="./202106213_00002034_181.png" border="0" alt="用广发抵押易，安心做生意" style="cursor: pointer;" onclick="goRedirect({linkType:&#39;1&#39;,ADAddress:&#39;http://www.cgbchina.com.cn/Info/24988285&#39;,adItm:&#39;&#39;,productType:&#39;&#39;,productCode:&#39;&#39;})">
+	</div>
+		
+		<div id="pi" style="margin: 0px 0px 0px 970px; position: absolute; z-index: 1; bottom: 6px;">
+		<table cellspacing="1"><tbody><tr>
+			<td id="td1" style="cursor:pointer" onmouseover="show(1)" onmouseout="mt=false;" class="tdsel">1</td>
+		</tr></tbody></table>
+		</div>
+
+
+</body></html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+	    <meta charset="UTF-8">
+    <title>高明旅游景区刮刮卡</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f0f0f0;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        h1 {
+            color: #2a7f62;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .scratch-container {
+            position: relative;
+            width: 320px;
+            height: 180px;
+            margin-bottom: 20px;
+        }
+
+        #result {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: #2a7f62;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        #scratch {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="black" stroke-width="2"/></svg>') 12 12, crosshair;
+        }
+
+        .instructions {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .reset-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #2a7f62;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .reset-btn:hover {
+            background-color: #1e6b4f;
+        }
+    </style>
+</head>
+<body>
+    <h1>高明旅游景区刮刮卡</h1>
+    <div class="scratch-container">
+        <div id="result"></div>
+        <canvas id="scratch"></canvas>
+    </div>
+    <div class="instructions">用手指或鼠标刮开涂层查看景区</div>
+    <button class="reset-btn" onclick="resetScratch()">再来一次</button>
+
+    <script>
+        const canvas = document.getElementById('scratch');
+        const ctx = canvas.getContext('2d');
+        const result = document.getElementById('result');
+        
+        // 高明旅游景区列表
+        const scenicSpots = [
+            '皂幕山风景区',
+            '盈香生态园',
+            '美的鹭湖森林度假区',
+            '泰康山生态旅游度假区',
+            '高明世纪广场',
+            '盈香九寨水城',
+            '杨梅观音禅寺',
+            '西坑水库',
+            '云勇森林公园'
+        ];
+
+        function init() {
+            // 设置画布尺寸
+            canvas.width = 320;
+            canvas.height = 180;
+            
+            // 随机选择一个景区
+            const winner = scenicSpots[Math.floor(Math.random() * scenicSpots.length)];
+            result.textContent = winner;
+
+            // 创建刮刮卡涂层
+            createScratchLayer();
+        }
+
+        function createScratchLayer() {
+            // 创建银色金属质感涂层
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#c0c0c0');
+            gradient.addColorStop(0.5, '#e0e0e0');
+            gradient.addColorStop(1, '#c0c0c0');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 添加刮刮卡文字
+            ctx.fillStyle = 'rgba(0,0,0,0.3)';
+            ctx.font = '16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('刮开此处', canvas.width/2, canvas.height/2);
+            
+            // 设置刮擦模式
+            ctx.globalCompositeOperation = 'destination-out';
+        }
+
+        function startScratch(e) {
+            isDrawing = true;
+            [lastX, lastY] = getPosition(e);
+            scratch(e); // 立即开始刮擦
+        }
+
+        function scratch(e) {
+            if (!isDrawing) return;
+            
+            const {x, y} = getPosition(e);
+
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.lineWidth = 20;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke();
+            
+            [lastX, lastY] = [x, y];
+            
+            // 检查刮开面积是否超过30%
+            checkScratchedArea();
+        }
+
+        function getPosition(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: (e.clientX || e.touches[0].clientX) - rect.left,
+                y: (e.clientY || e.touches[0].clientY) - rect.top
+            };
+        }
+
+        function stopScratch() {
+            isDrawing = false;
+        }
+
+        function checkScratchedArea() {
+            // 获取已刮开区域的像素数据
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const pixels = imageData.data;
+            let transparentPixels = 0;
+            
+            // 计算透明像素数量
+            for (let i = 3; i < pixels.length; i += 4) {
+                if (pixels[i] === 0) transparentPixels++;
+            }
+            
+            // 如果刮开面积超过30%，自动清除全部涂层
+            const scratchedPercent = (transparentPixels / (canvas.width * canvas.height)) * 100;
+            if (scratchedPercent > 30) {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function resetScratch() {
+            // 重置画布
+            ctx.globalCompositeOperation = 'source-over';
+            init();
+        }
+
+        // 事件监听
+        canvas.addEventListener('mousedown', startScratch);
+        canvas.addEventListener('mousemove', scratch);
+        canvas.addEventListener('mouseup', stopScratch);
+        canvas.addEventListener('mouseout', stopScratch);
+        canvas.addEventListener('touchstart', startScratch);
+        canvas.addEventListener('touchmove', scratch);
+        canvas.addEventListener('touchend', stopScratch);
+
+        // 初始化游戏
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        init();
+    </script>
+</body>
+</html>

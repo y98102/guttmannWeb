@@ -1,0 +1,37 @@
+<?php
+// 创建服务器的地址和端口
+$address = "0.0.0.0";
+$port = 7715;
+
+// 创建一个TCP socket
+$socket = socket_create(AF_INET, SOCK_STREAM, SOL_TCP);
+
+// 将socket绑定到指定的地址和端口
+socket_bind($socket, $address, $port);
+
+// 开始监听连接
+socket_listen($socket);
+
+echo "Server listening on $address:$port\n";
+
+// 循环接受新的连接
+while (true) {
+    // 接受一个客户端连接
+    $clientSocket = socket_accept($socket);
+    echo "Client connected\n";
+
+    // 从客户端接收数据
+    $request = socket_read($clientSocket, 1024);
+    echo "Received: $request\n";
+
+    // 发送响应到客户端
+    $response = "Hello from server";
+    socket_write($clientSocket, $response, strlen($response));
+
+    // 关闭客户端连接
+    socket_close($clientSocket);
+}
+
+// 关闭服务器socket
+socket_close($socket);
+?>

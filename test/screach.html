@@ -1,0 +1,80 @@
+import React, { useState, useRef } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+const prizes = [
+  "皂幕山风景区",
+  "盈香生态园",
+  "美的鹭湖森林度假区",
+  "泰康山生态旅游度假区",
+  "高明世纪广场",
+  "盈香九寨水城",
+  "杨梅观音禅寺",
+  "西坑水库",
+  "云勇森林公园"
+];
+
+export default function ScratchCard() {
+  const [scratched, setScratched] = useState(false);
+  const [prize, setPrize] = useState("");
+  const canvasRef = useRef(null);
+  const [revealed, setRevealed] = useState(false);
+
+  const handleScratch = (e) => {
+    if (scratched) return;
+
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext("2d");
+    const rect = canvas.getBoundingClientRect();
+    const x = e.nativeEvent.clientX - rect.left;
+    const y = e.nativeEvent.clientY - rect.top;
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(x, y, 20, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Reveal the prize after a few scratches
+    if (!revealed) {
+      setRevealed(true);
+      setPrize(prizes[Math.floor(Math.random() * prizes.length)]);
+      setTimeout(() => setScratched(true), 1000);
+    }
+  };
+
+  const handleReset = () => {
+    const ctx = canvasRef.current.getContext("2d");
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "gray";
+    ctx.fillRect(0, 0, 300, 100);
+    setScratched(false);
+    setRevealed(false);
+    setPrize("");
+  };
+
+  return (
+    <div className="flex flex-col items-center justify-center p-4 space-y-4">
+      <Card className="w-[320px]">
+        <CardContent className="relative p-0">
+          <div className="relative">
+            <div className="absolute inset-0 flex items-center justify-center text-xl font-bold z-10">
+              {scratched ? prize : "刮一刮，看看你中了什么"}
+            </div>
+            {!scratched && (
+              <canvas
+                ref={canvasRef}
+                width={300}
+                height={100}
+                onMouseMove={handleScratch}
+                className="z-20 cursor-pointer"
+              />
+            )}
+          </div>
+        </CardContent>
+      </Card>
+      <Button onClick={handleReset}>再刮一次</Button>
+    </div>
+  );
+}
+
+// 在父组件或页面中使用 <ScratchCard /> 即可

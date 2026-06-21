@@ -1,0 +1,166 @@
+body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 保证页面宽度和高度为100% */
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+        .image-gallery {
+            width: 65%;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            height: calc(100vh - 120px); /* 确保表格容器占满剩余空间 */
+            overflow-y: auto;
+            margin-left: 20px;
+        }
+
+        .form-container {
+            width: 30%;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: calc(100vh - 120px); /* 确保表格容器占满剩余空间 */
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group label {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="file"],
+        .form-group textarea {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        /* 隐藏最后一列的数据 */
+        .last-field {
+            display: none;
+        }
+
+        /* 鼠标悬停时显示最后一列的数据 */
+        tr:hover .last-field {
+            display: table-cell;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="file"]:focus,
+        .form-group textarea:focus {
+            border-color: #4CAF50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .form-group input[type="radio"] + label {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .form-group .gender-labels {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .form-group .gender-labels label {
+            font-weight: normal;
+        }
+
+        button[type="submit"],button[type="button"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button[type="submit"],button[type="button"]:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+
+        .page-down {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .clean {
+            clear: both;
+        }
+
+    .audio-player {
+    width: 200px;  /* 设置音频播放器的宽度 */
+    margin-bottom: 10px;
+}

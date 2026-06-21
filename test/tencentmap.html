@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>腾讯地图坐标标注</title>
+  <style>
+    #map {
+      width: 100%;
+      height: 600px;
+    }
+  </style>
+  <script src="https://map.qq.com/api/gljs?v=1.exp&key=WJSBZ-G2NLJ-BBHF2-DTHQ6-7WZK3-XLFPL"></script>
+</head>
+<body>
+  <h2>标注示意图</h2>
+  <div id="map"></div>
+  <script>
+    const map = new TMap.Map("map", {
+      center: new TMap.LatLng(23.0395, 113.1470),
+      zoom: 17,
+    });
+
+    const markersData = [
+      { name: "佛山南海桂城金安大厦E-ELW-101", lat: 23.038857, lng: 113.146752 },
+      { name: "佛山南海桂城全球通C-ZRW-1", lat: 23.040368, lng: 113.147179 },
+      { name: "佛山南海桂城移动饭堂E-ELW-1", lat: 23.040416, lng: 113.147422 }
+    ];
+
+    const markerLayer = new TMap.MultiMarker({
+      map: map,
+      styles: {
+        redDot: new TMap.MarkerStyle({
+          width: 16,
+          height: 16,
+          anchor: { x: 8, y: 8 },
+          src: 'https://mapapi.qq.com/web/lbs/javascriptGL/demo/img/markerDefault.png',
+        })
+      },
+      geometries: markersData.map(item => ({
+        id: item.name,
+        styleId: 'redDot',
+        position: new TMap.LatLng(item.lat, item.lng),
+        properties: { title: item.name }
+      }))
+    });
+
+    // 可选：点击标注显示信息
+    map.on("click", evt => {
+      const result = markerLayer.getGeometries().find(m =>
+        m.position.lat.toFixed(6) === evt.latLng.lat.toFixed(6) &&
+        m.position.lng.toFixed(6) === evt.latLng.lng.toFixed(6)
+      );
+      if (result) {
+        alert(result.properties.title);
+      }
+    });
+  </script>
+</body>
+</html>

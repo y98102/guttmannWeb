@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POST Request</title>
+</head>
+<body>
+
+  <form action="http://localhost:3001/api/v1/workspace/sty/chat" method="POST" id="chatForm">
+    <input type="hidden" name="Authorization" value="Bearer 7AAQSH9-0R2MWAR-M4TNCSX-685W33X">
+    <input type="hidden" name="Content-Type" value="application/json">
+    <input type="hidden" name="accept" value="application/json">
+    
+    <label for="message">Message:</label>
+    <input type="text" id="message" name="message" value="您好">
+
+    <label for="mode">Mode:</label>
+    <input type="text" id="mode" name="mode" value="chat">
+
+    <button type="submit">Send Request</button>
+  </form>
+
+</body>
+</html>

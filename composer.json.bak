@@ -1,0 +1,12 @@
+	{
+  "require": {
+     "aliyunmq/mq-http-sdk": ">=1.0.3",
+    "wechatpay/wechatpay": "^1.0"
+  },
+  "autoload": {
+    "classmap":[
+      "vendor/AdapaySdk",
+      "vendor/AdapayCore"
+    ]
+  }
+}

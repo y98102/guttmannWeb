@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>腾讯地图 - 标注点示例</title>
+  <style>
+    #map {
+      width: 100%;
+      height: 600px;
+    }
+  </style>
+  <script charset="utf-8" src="https://map.qq.com/api/gljs?v=1.exp&key=WJSBZ-G2NLJ-BBHF2-DTHQ6-7WZK3-XLFPL"></script>
+</head>
+<body>
+  <h2>腾讯地图红点标注示例</h2>
+  <div id="map"></div>
+
+  <script>
+    // 创建地图实例，中心设为第一个点
+    const map = new TMap.Map(document.getElementById('map'), {
+      center: new TMap.LatLng(23.038857, 113.146752),
+      zoom: 16
+    });
+
+    // 标注点数组
+    const markers = [
+      {
+        title: '佛山南海桂城金安大厦E-ELW-101',
+        position: new TMap.LatLng(23.038857, 113.146752)
+      },
+      {
+        title: '佛山南海桂城全球通C-ZRW-1',
+        position: new TMap.LatLng(23.040368, 113.147179)
+      },
+      {
+        title: '佛山南海桂城移动饭堂E-ELW-1',
+        position: new TMap.LatLng(23.040416, 113.147422)
+      }
+    ];
+
+    // 添加圆点标注
+    const overlay = new TMap.MultiMarker({
+      map: map,
+      geometries: markers.map(m => ({
+        id: m.title,
+        position: m.position,
+        styleId: 'redDot',
+        properties: {
+          title: m.title
+        }
+      }))
+    });
+
+    // 添加样式：红色圆点
+    const markerLayer = overlay.setStyles({
+      redDot: new TMap.MarkerStyle({
+        width: 12,
+        height: 12,
+        anchor: { x: 6, y: 6 },
+        borderWidth: 2,
+        borderColor: '#ff0000',
+        background: '#ff0000',
+        borderRadius: '50%'
+      })
+    });
+  </script>
+</body>
+</html>
